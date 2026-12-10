@@ -17,9 +17,9 @@ class Settings(BaseSettings):
     gemini_api_key: str = ""
     internal_service_key: str = "dev-internal-key"
 
-    gemini_baseline_model: str = "gemini-2.5-flash"
-    gemini_large_model: str = "gemini-2.5-flash"
-    gemini_small_model: str = "gemini-2.5-flash-lite"
+    gemini_baseline_model: str = "gemini-3-flash-preview"
+    gemini_large_model: str = "gemini-3-flash-preview"
+    gemini_small_model: str = "gemini-3.5-flash-lite"
 
     llm_timeout_seconds: float = 20.0
     llm_max_retries: int = 2

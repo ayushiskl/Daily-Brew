@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { Coffee, Menu, ShieldCheck, ShoppingBag, X } from "lucide-react";
+import { Coffee, LogOut, Menu, ShieldCheck, ShoppingBag, User, X } from "lucide-react";
 import { useCart } from "../../context/CartContext";
+import { useAuth } from "../../context/AuthContext";
 
 const NAV_LINKS = [
   { label: "Home", to: "/" },
@@ -17,8 +18,16 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
   const { totalCount, setDrawerOpen: setCartOpen } = useCart();
+  const { user, isAuthenticated, isAdmin, logout } = useAuth();
   const isHome = location.pathname === "/";
+
+  const handleLogout = () => {
+    logout();
+    setDrawerOpen(false);
+    navigate("/");
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);
@@ -92,18 +101,89 @@ export function Navbar() {
           })}
         </nav>
 
-        <div className="flex items-center gap-2 sm:gap-3">
-          <Link
-            to="/admin/dashboard"
-            className={`hidden items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold tracking-wide transition sm:inline-flex ${
-              overDarkHero
-                ? "border-cream-100/30 text-cream-50 hover:border-caramel-500 hover:bg-espresso-800/80"
-                : "border-beige-300 text-espresso-800 hover:border-espresso-900 hover:bg-cream-100"
-            }`}
-          >
-            <ShieldCheck className="h-3.5 w-3.5 text-caramel-500" aria-hidden="true" />
-            <span>Support Portal</span>
-          </Link>
+        <div className="flex items-center gap-2 sm:gap-2.5">
+          {isAuthenticated && user ? (
+            <>
+              {isAdmin ? (
+                <Link
+                  to="/admin/dashboard"
+                  className={`hidden items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold tracking-wide transition sm:inline-flex ${
+                    overDarkHero
+                      ? "border-caramel-400/70 bg-espresso-800/90 text-caramel-200 hover:bg-espresso-800"
+                      : "border-espresso-900 bg-espresso-900 text-cream-50 hover:bg-espresso-800"
+                  }`}
+                >
+                  <ShieldCheck className="h-3.5 w-3.5 text-caramel-400" aria-hidden="true" />
+                  <span>Admin Portal</span>
+                </Link>
+              ) : (
+                <>
+                  <Link
+                    to="/account"
+                    className={`hidden items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold tracking-wide transition sm:inline-flex ${
+                      overDarkHero
+                        ? "border-caramel-400/60 bg-white/10 text-cream-50 hover:bg-white/20"
+                        : "border-beige-300 bg-white text-espresso-900 hover:border-caramel-500"
+                    }`}
+                  >
+                    <User className="h-3.5 w-3.5 text-caramel-500" aria-hidden="true" />
+                    <span className="max-w-[110px] truncate">{user.name}</span>
+                  </Link>
+                  <Link
+                    to="/login?role=admin"
+                    className={`hidden items-center gap-1.5 rounded-full border px-3 py-2 text-xs font-semibold tracking-wide transition md:inline-flex ${
+                      overDarkHero
+                        ? "border-cream-100/25 text-cream-100/90 hover:border-caramel-500"
+                        : "border-beige-300 text-espresso-700 hover:border-espresso-900"
+                    }`}
+                  >
+                    <ShieldCheck className="h-3.5 w-3.5 text-caramel-500" aria-hidden="true" />
+                    <span>Admin</span>
+                  </Link>
+                </>
+              )}
+
+              <button
+                type="button"
+                onClick={handleLogout}
+                title="Sign out"
+                aria-label="Sign out"
+                className={`hidden h-9 w-9 items-center justify-center rounded-full border transition sm:inline-flex ${
+                  overDarkHero
+                    ? "border-white/20 text-cream-100 hover:bg-white/15"
+                    : "border-beige-300 text-espresso-700 hover:border-red-300 hover:text-red-700"
+                }`}
+              >
+                <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            </>
+          ) : (
+            <>
+              <Link
+                to="/login?role=customer"
+                className={`hidden items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold tracking-wide transition sm:inline-flex ${
+                  overDarkHero
+                    ? "border-caramel-400/70 bg-caramel-500 text-espresso-950 hover:bg-caramel-400"
+                    : "border-caramel-500 bg-caramel-500 text-espresso-950 hover:bg-caramel-400"
+                }`}
+              >
+                <User className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Customer Login</span>
+              </Link>
+
+              <Link
+                to="/login?role=admin"
+                className={`hidden items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold tracking-wide transition sm:inline-flex ${
+                  overDarkHero
+                    ? "border-cream-100/30 text-cream-50 hover:border-caramel-500 hover:bg-espresso-800/80"
+                    : "border-beige-300 text-espresso-800 hover:border-espresso-900 hover:bg-cream-100"
+                }`}
+              >
+                <ShieldCheck className="h-3.5 w-3.5 text-caramel-500" aria-hidden="true" />
+                <span>Admin Login</span>
+              </Link>
+            </>
+          )}
 
           <button
             type="button"
@@ -159,14 +239,61 @@ export function Navbar() {
                   <span>{item.label}</span>
                 </Link>
               ))}
-              <Link
-                to="/admin/dashboard"
-                onClick={() => setDrawerOpen(false)}
-                className="mt-4 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[10px] bg-caramel-500 px-4 text-sm font-semibold text-espresso-950"
-              >
-                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                <span>Internal Support Portal</span>
-              </Link>
+              {isAuthenticated && user ? (
+                <div className="mt-4 space-y-2.5">
+                  <Link
+                    to={isAdmin ? "/admin/dashboard" : "/account"}
+                    onClick={() => setDrawerOpen(false)}
+                    className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-[10px] bg-caramel-500 px-4 text-sm font-semibold text-espresso-950"
+                  >
+                    {isAdmin ? (
+                      <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                    ) : (
+                      <User className="h-4 w-4" aria-hidden="true" />
+                    )}
+                    <span>
+                      {isAdmin ? "Open Admin Support Portal" : `${user.name} · My Orders`}
+                    </span>
+                  </Link>
+                  {!isAdmin && (
+                    <Link
+                      to="/login?role=admin"
+                      onClick={() => setDrawerOpen(false)}
+                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[10px] border border-caramel-500/40 px-4 text-sm font-semibold text-caramel-200"
+                    >
+                      <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                      <span>Switch to Admin Login</span>
+                    </Link>
+                  )}
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[10px] border border-white/15 px-4 text-sm font-semibold text-cream-100"
+                  >
+                    <LogOut className="h-4 w-4" aria-hidden="true" />
+                    <span>Sign Out</span>
+                  </button>
+                </div>
+              ) : (
+                <div className="mt-4 grid grid-cols-2 gap-2.5">
+                  <Link
+                    to="/login?role=customer"
+                    onClick={() => setDrawerOpen(false)}
+                    className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-[10px] bg-caramel-500 px-3 text-xs font-semibold text-espresso-950"
+                  >
+                    <User className="h-4 w-4" aria-hidden="true" />
+                    <span>Customer Login</span>
+                  </Link>
+                  <Link
+                    to="/login?role=admin"
+                    onClick={() => setDrawerOpen(false)}
+                    className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-[10px] border border-caramel-500/50 bg-espresso-800 px-3 text-xs font-semibold text-cream-50"
+                  >
+                    <ShieldCheck className="h-4 w-4 text-caramel-300" aria-hidden="true" />
+                    <span>Admin Login</span>
+                  </Link>
+                </div>
+              )}
             </nav>
           </motion.div>
         )}

@@ -3,6 +3,17 @@ import assert from "node:assert/strict";
 import app from "./app.js";
 import { connectDatabase, disconnectDatabase } from "./config/db.js";
 import { getOfferLifecycleStatus, isOfferActive } from "./utils/offerDateUtils.js";
+import { signAuthToken } from "./services/authService.js";
+
+function getAdminHeaders() {
+  const token = signAuthToken({
+    id: "qa-admin-id",
+    email: "support@dailybrew.in",
+    name: "QA Admin",
+    role: "admin",
+  });
+  return { Authorization: `Bearer ${token}` };
+}
 
 function startEphemeralServer() {
   return new Promise((resolve) => {
@@ -38,7 +49,9 @@ describe("Backend QA — Edge cases across Parts A, B Proxy, and C", () => {
     const server = await startEphemeralServer();
     const { port } = server.address();
     try {
-      const res = await fetch(`http://127.0.0.1:${port}/api/orders/search?phone=abcdefghij`);
+      const res = await fetch(`http://127.0.0.1:${port}/api/orders/search?phone=abcdefghij`, {
+        headers: getAdminHeaders(),
+      });
       const body = await res.json();
       assert.equal(res.status, 400);
       assert.equal(body.success, false);
@@ -52,7 +65,9 @@ describe("Backend QA — Edge cases across Parts A, B Proxy, and C", () => {
     const server = await startEphemeralServer();
     const { port } = server.address();
     try {
-      const res = await fetch(`http://127.0.0.1:${port}/api/dashboard/overview`);
+      const res = await fetch(`http://127.0.0.1:${port}/api/dashboard/overview`, {
+        headers: getAdminHeaders(),
+      });
       const body = await res.json();
       assert.equal(res.status, 200);
       assert.equal(body.success, true);
@@ -76,23 +91,30 @@ describe("Backend QA — Edge cases across Parts A, B Proxy, and C", () => {
     const server = await startEphemeralServer();
     const { port } = server.address();
     try {
-      const evalRes = await fetch(`http://127.0.0.1:${port}/api/ai/evaluation`);
+      const evalRes = await fetch(`http://127.0.0.1:${port}/api/ai/evaluation`, {
+        headers: getAdminHeaders(),
+      });
       const evalBody = await evalRes.json();
       assert.equal(evalRes.status, 200);
       assert.equal(evalBody.success, true);
       assert.equal(evalBody.data.perQuestion.length, 15);
       assert.equal(evalBody.data.comparison.kb_entry_count, 18);
 
-      // With no FastAPI running during isolated server unit test, POST /api/ai/chat returns clean 503
+      // POST /api/ai/chat returns either 200 (when FastAPI is running) or clean 503 (when FastAPI is down)
       const chatRes = await fetch(`http://127.0.0.1:${port}/api/ai/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ question: "Where is my order DB10231?" }),
       });
       const chatBody = await chatRes.json();
-      assert.equal(chatRes.status, 503);
-      assert.equal(chatBody.success, false);
-      assert.equal(chatBody.error.code, "AI_SERVICE_UNAVAILABLE");
+      if (chatRes.status === 200) {
+        assert.equal(chatBody.success, true);
+        assert.equal(chatBody.data.llm_called, false);
+      } else {
+        assert.equal(chatRes.status, 503);
+        assert.equal(chatBody.success, false);
+        assert.equal(chatBody.error.code, "AI_SERVICE_UNAVAILABLE");
+      }
     } finally {
       server.close();
     }

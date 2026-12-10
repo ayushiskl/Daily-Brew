@@ -62,8 +62,13 @@ class GeminiProvider:
             )
         if self._client is None:
             from google import genai
+            from google.genai import types
 
-            self._client = genai.Client(api_key=self.settings.gemini_api_key)
+            timeout_ms = max(1000, int(self.settings.llm_timeout_seconds * 1000))
+            self._client = genai.Client(
+                api_key=self.settings.gemini_api_key,
+                http_options=types.HttpOptions(timeout=timeout_ms),
+            )
         return self._client
 
     def _invoke_once(self, model_name: str, system_prompt: str, user_prompt: str):

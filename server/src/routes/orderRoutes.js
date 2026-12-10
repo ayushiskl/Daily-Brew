@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { z } from "zod";
 import { validateRequest } from "../middlewares/validateRequest.js";
+import { requireAuth, requireRole } from "../middlewares/authMiddleware.js";
 import { ORDER_STATUSES } from "../models/Order.js";
 import {
   listDelayedOrdersController,
@@ -9,6 +10,7 @@ import {
 } from "../controllers/orderController.js";
 
 const router = Router();
+router.use("/orders", requireAuth, requireRole("admin"));
 
 const asOfSchema = z
   .string()

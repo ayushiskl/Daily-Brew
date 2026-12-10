@@ -4,6 +4,7 @@ import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import { env } from "./config/env.js";
 import healthRoutes from "./routes/healthRoutes.js";
+import authRoutes from "./routes/authRoutes.js";
 import productRoutes from "./routes/productRoutes.js";
 import offerRoutes from "./routes/offerRoutes.js";
 import orderRoutes from "./routes/orderRoutes.js";
@@ -51,9 +52,26 @@ const aiChatLimiter = rateLimit({
   },
 });
 
+const authLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: env.NODE_ENV === "production" ? 20 : 120,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    error: {
+      code: "AUTH_RATE_LIMIT_EXCEEDED",
+      message: "Too many login attempts. Please wait a minute and try again.",
+    },
+  },
+});
+
 app.use("/api", apiLimiter);
+app.use("/api/auth/login", authLimiter);
+app.use("/api/auth/register", authLimiter);
 app.use("/api/ai/chat", aiChatLimiter);
 app.use("/api", healthRoutes);
+app.use("/api", authRoutes);
 app.use("/api", productRoutes);
 app.use("/api", offerRoutes);
 app.use("/api", orderRoutes);

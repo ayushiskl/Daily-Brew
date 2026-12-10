@@ -1,9 +1,17 @@
 import app from "./app.js";
 import { env } from "./config/env.js";
 import { connectDatabase, disconnectDatabase } from "./config/db.js";
+import { seedDefaultUsers } from "./services/authService.js";
 
 async function start() {
-  await connectDatabase();
+  const connected = await connectDatabase();
+  if (connected) {
+    try {
+      await seedDefaultUsers();
+    } catch (err) {
+      console.warn("[auth] Could not seed default accounts on startup:", err.message);
+    }
+  }
 
   const server = app.listen(env.PORT, () => {
     console.log(`[server] Daily Brew API listening on http://127.0.0.1:${env.PORT}`);

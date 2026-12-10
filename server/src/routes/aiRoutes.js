@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { z } from "zod";
 import { validateRequest } from "../middlewares/validateRequest.js";
+import { requireAuth, requireRole } from "../middlewares/authMiddleware.js";
 import {
   getEvaluationReport,
   proxyChat,
@@ -44,7 +45,11 @@ router.get("/ai/knowledge-base", async (_req, res, next) => {
   }
 });
 
-router.get("/ai/metrics", async (_req, res, next) => {
+router.get(
+  "/ai/metrics",
+  requireAuth,
+  requireRole("admin"),
+  async (_req, res, next) => {
   try {
     const metrics = await proxyMetrics();
     return res.status(200).json({
@@ -56,7 +61,11 @@ router.get("/ai/metrics", async (_req, res, next) => {
   }
 });
 
-router.get("/ai/evaluation", async (_req, res, next) => {
+router.get(
+  "/ai/evaluation",
+  requireAuth,
+  requireRole("admin"),
+  async (_req, res, next) => {
   try {
     const report = await getEvaluationReport();
     return res.status(200).json({
@@ -68,7 +77,11 @@ router.get("/ai/evaluation", async (_req, res, next) => {
   }
 });
 
-router.post("/ai/evaluate", async (_req, res, next) => {
+router.post(
+  "/ai/evaluate",
+  requireAuth,
+  requireRole("admin"),
+  async (_req, res, next) => {
   try {
     await proxyRunEvaluation();
     const report = await getEvaluationReport();

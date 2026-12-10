@@ -11,9 +11,11 @@ export const apiClient = axios.create({
   },
 });
 
+export const AUTH_TOKEN_KEY = "daily_brew_auth_token";
+
 apiClient.interceptors.request.use((config) => {
-  const token = localStorage.getItem("daily_brew_admin_token");
-  if (token && config.url?.startsWith("/admin")) {
+  const token = localStorage.getItem(AUTH_TOKEN_KEY);
+  if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
   return config;

@@ -4,6 +4,8 @@ import { Offer } from "../models/Offer.js";
 import { Customer } from "../models/Customer.js";
 import { Order } from "../models/Order.js";
 import { SupportTicket } from "../models/SupportTicket.js";
+import { User } from "../models/User.js";
+import { seedDefaultUsers } from "../services/authService.js";
 import {
   loadProductsFromJson,
   syncProductsToDatabase,
@@ -29,6 +31,7 @@ async function seedAll() {
       Customer.syncIndexes(),
       Order.syncIndexes(),
       SupportTicket.syncIndexes(),
+      User.syncIndexes(),
     ]);
 
     const products = await loadProductsFromJson();
@@ -38,11 +41,12 @@ async function seedAll() {
     await syncOffersToDatabase(offers);
 
     const csvReport = await importSupportCsvsToMongo();
+    const userSeed = await seedDefaultUsers();
 
     console.log(
       `[seed] Seeded ${products.length} products, ${offers.length} offers, ` +
         `${csvReport.customersImported} customers, ${csvReport.ordersImported} orders, ` +
-        `and ${csvReport.ticketsImported} support tickets with synced indexes.`
+        `${csvReport.ticketsImported} support tickets, and ${userSeed.totalSeedAccounts} demo auth accounts with synced indexes.`
     );
     if (csvReport.skippedOrders.length || csvReport.skippedTickets.length) {
       console.warn(

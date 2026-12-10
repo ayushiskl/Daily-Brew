@@ -5,6 +5,7 @@ import { connectDatabase, disconnectDatabase } from "./config/db.js";
 import { Customer } from "./models/Customer.js";
 import { Order } from "./models/Order.js";
 import { SupportTicket } from "./models/SupportTicket.js";
+import { signAuthToken } from "./services/authService.js";
 import {
   parseOrdersCsvText,
   parseTicketsCsvText,
@@ -20,6 +21,16 @@ function startEphemeralServer() {
   return new Promise((resolve) => {
     const server = app.listen(0, "127.0.0.1", () => resolve(server));
   });
+}
+
+function getAdminHeaders() {
+  const token = signAuthToken({
+    id: "test-admin-id",
+    email: "support@dailybrew.in",
+    name: "Test Admin",
+    role: "admin",
+  });
+  return { Authorization: `Bearer ${token}` };
 }
 
 describe("Part C — CSV Parsing & Invalid/Duplicate Handling", () => {
@@ -250,10 +261,12 @@ describe("Part C — MongoDB Indexes, Order Search & Ticket APIs (Integration)",
   it("searches by phone, order ID, and AWB — returning matching customer and ALL orders newest first", async () => {
     const server = await startEphemeralServer();
     const { port } = server.address();
+    const headers = getAdminHeaders();
     try {
       // 1. Search by phone (including formatted +91)
       const phoneRes = await fetch(
-        `http://127.0.0.1:${port}/api/orders/search?phone=${encodeURIComponent("+91 98765-00011")}`
+        `http://127.0.0.1:${port}/api/orders/search?phone=${encodeURIComponent("+91 98765-00011")}`,
+        { headers }
       );
       const phoneBody = await phoneRes.json();
       assert.equal(phoneRes.status, 200);
@@ -268,7 +281,8 @@ describe("Part C — MongoDB Indexes, Order Search & Ticket APIs (Integration)",
 
       // 2. Search by Order ID -> still resolves customer and returns ALL orders newest first
       const idRes = await fetch(
-        `http://127.0.0.1:${port}/api/orders/search?orderId=db10231`
+        `http://127.0.0.1:${port}/api/orders/search?orderId=db10231`,
+        { headers }
       );
       const idBody = await idRes.json();
       assert.equal(idRes.status, 200);
@@ -281,7 +295,8 @@ describe("Part C — MongoDB Indexes, Order Search & Ticket APIs (Integration)",
 
       // 3. Search by AWB -> resolves customer and returns ALL orders newest first
       const awbRes = await fetch(
-        `http://127.0.0.1:${port}/api/orders/search?awb=DL883201`
+        `http://127.0.0.1:${port}/api/orders/search?awb=DL883201`,
+        { headers }
       );
       const awbBody = await awbRes.json();
       assert.equal(awbRes.status, 200);
@@ -293,12 +308,13 @@ describe("Part C — MongoDB Indexes, Order Search & Ticket APIs (Integration)",
       assert.equal(awbBody.data.orders[1].awb, "DL883201");
 
       // 4. Invalid empty search -> 400 VALIDATION_ERROR
-      const badRes = await fetch(`http://127.0.0.1:${port}/api/orders/search`);
+      const badRes = await fetch(`http://127.0.0.1:${port}/api/orders/search`, { headers });
       assert.equal(badRes.status, 400);
 
       // 5. No-results search -> 200 with found: false
       const emptyRes = await fetch(
-        `http://127.0.0.1:${port}/api/orders/search?q=DB999999`
+        `http://127.0.0.1:${port}/api/orders/search?q=DB999999`,
+        { headers }
       );
       const emptyBody = await emptyRes.json();
       assert.equal(emptyRes.status, 200);
@@ -312,9 +328,11 @@ describe("Part C — MongoDB Indexes, Order Search & Ticket APIs (Integration)",
   it("enriches open tickets with latest order, editable suggested reply, and >1 open ticket & >7d delayed flags", async () => {
     const server = await startEphemeralServer();
     const { port } = server.address();
+    const headers = getAdminHeaders();
     try {
       const listRes = await fetch(
-        `http://127.0.0.1:${port}/api/tickets?status=open&limit=50`
+        `http://127.0.0.1:${port}/api/tickets?status=open&limit=50`,
+        { headers }
       );
       const listBody = await listRes.json();
       assert.equal(listRes.status, 200);
@@ -323,7 +341,7 @@ describe("Part C — MongoDB Indexes, Order Search & Ticket APIs (Integration)",
       assert.ok(listBody.meta.flaggedDelayedOrders > 0);
 
       // Starter ticket T501 (Asha R): has 2 open tickets (T501 + T601), latest order DB10233 (packed), older order DB10231 (delayed shipped)
-      const t501Res = await fetch(`http://127.0.0.1:${port}/api/tickets/T501`);
+      const t501Res = await fetch(`http://127.0.0.1:${port}/api/tickets/T501`, { headers });
       const t501Body = await t501Res.json();
       assert.equal(t501Res.status, 200);
       assert.equal(t501Body.data.customer.name, "Asha R");
@@ -335,7 +353,7 @@ describe("Part C — MongoDB Indexes, Order Search & Ticket APIs (Integration)",
       assert.match(t501Body.data.suggestedReply, /packed/i);
 
       // Starter ticket T502 (Meera S): latest order DB10234 (returned)
-      const t502Res = await fetch(`http://127.0.0.1:${port}/api/tickets/T502`);
+      const t502Res = await fetch(`http://127.0.0.1:${port}/api/tickets/T502`, { headers });
       const t502Body = await t502Res.json();
       assert.equal(t502Res.status, 200);
       assert.equal(t502Body.data.latestOrder.orderId, "DB10234");
@@ -353,7 +371,8 @@ describe("Part C — MongoDB Indexes, Order Search & Ticket APIs (Integration)",
 
       // Delayed shipments endpoint returns only shipped orders older than 7 days
       const delayedRes = await fetch(
-        `http://127.0.0.1:${port}/api/orders/flagged/delayed?limit=50`
+        `http://127.0.0.1:${port}/api/orders/flagged/delayed?limit=50`,
+        { headers }
       );
       const delayedBody = await delayedRes.json();
       assert.equal(delayedRes.status, 200);
@@ -379,7 +398,7 @@ describe("Part C — MongoDB Indexes, Order Search & Ticket APIs (Integration)",
           `http://127.0.0.1:${port}/api/tickets/T_TEST_TMP/reply`,
           {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: { "Content-Type": "application/json", ...headers },
             body: JSON.stringify({
               replyText: "Custom edited support reply sent to Rohit K.",
               sentBy: "QA Agent",

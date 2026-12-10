@@ -1,15 +1,17 @@
-import { NavLink, Link } from "react-router-dom";
+import { NavLink, Link, useNavigate } from "react-router-dom";
 import {
   BarChart3,
   Bot,
   Coffee,
   ExternalLink,
   LayoutDashboard,
+  LogOut,
   MessageSquareWarning,
   Package,
   ShoppingBag,
   X,
 } from "lucide-react";
+import { useAuth } from "../../context/AuthContext";
 
 const ADMIN_NAV = [
   { label: "Dashboard", to: "/admin/dashboard", icon: LayoutDashboard },
@@ -21,6 +23,15 @@ const ADMIN_NAV = [
 ];
 
 export function AdminSidebar({ mobileOpen, onClose }) {
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleSignOut = () => {
+    logout();
+    onClose?.();
+    navigate("/login?role=customer", { replace: true });
+  };
+
   const sidebarContent = (
     <div className="flex h-full flex-col bg-espresso-900 text-cream-100">
       <div className="flex h-16 items-center justify-between border-b border-white/10 px-5">
@@ -70,17 +81,34 @@ export function AdminSidebar({ mobileOpen, onClose }) {
 
       <div className="border-t border-white/10 p-4">
         <div className="rounded-xl bg-espresso-950/60 p-3.5">
-          <p className="text-xs font-semibold text-cream-50">Internal Support Team</p>
-          <p className="mt-0.5 font-mono text-[11px] text-caramel-200/80">
-            support@dailybrew.in
+          <div className="flex items-center justify-between gap-2">
+            <p className="truncate text-xs font-semibold text-cream-50">
+              {user?.name || "Internal Support Team"}
+            </p>
+            <span className="rounded-full bg-caramel-500/20 px-2 py-0.5 text-[10px] font-semibold uppercase text-caramel-200">
+              Admin
+            </span>
+          </div>
+          <p className="mt-0.5 truncate font-mono text-[11px] text-caramel-200/80">
+            {user?.email || "support@dailybrew.in"}
           </p>
-          <Link
-            to="/"
-            className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-caramel-500/40 bg-espresso-800 px-3 py-2 text-xs font-semibold text-caramel-200 transition hover:bg-espresso-700"
-          >
-            <span>View Storefront</span>
-            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
+          <div className="mt-3 space-y-2">
+            <Link
+              to="/"
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-caramel-500/40 bg-espresso-800 px-3 py-2 text-xs font-semibold text-caramel-200 transition hover:bg-espresso-700"
+            >
+              <span>View Storefront</span>
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+            <button
+              type="button"
+              onClick={handleSignOut}
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-cream-100 transition hover:bg-red-950/60 hover:text-red-200"
+            >
+              <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Sign Out / Switch User</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>

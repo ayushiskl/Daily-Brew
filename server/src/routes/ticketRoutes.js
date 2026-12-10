@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { z } from "zod";
 import { validateRequest } from "../middlewares/validateRequest.js";
+import { requireAuth, requireRole } from "../middlewares/authMiddleware.js";
 import {
   getTicketByIdController,
   listTicketsController,
@@ -8,6 +9,7 @@ import {
 } from "../controllers/ticketController.js";
 
 const router = Router();
+router.use("/tickets", requireAuth, requireRole("admin"));
 
 const asOfSchema = z
   .string()
