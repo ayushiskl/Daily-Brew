@@ -11,5 +11,6 @@ def test_health_endpoint_returns_ok_without_leaking_secrets():
     payload = response.json()
     assert payload["service"] == "daily-brew-ai-service"
     assert payload["status"] == "ok"
-    assert payload["llm_provider"] == "google-genai"
+    assert payload["llm_provider"] == "gemini"
+    assert payload["kb_entries"] >= 15
     assert "gemini_api_key" not in payload

@@ -1,0 +1,297 @@
+[
+  {
+    "question": "How do I make cold brew at home?",
+    "normalized_question": "how do i make cold brew at home?",
+    "answer": null,
+    "retrieved_kb_ids": [
+      "kb-002",
+      "kb-009",
+      "kb-012"
+    ],
+    "model": "gemini-2.5-flash-lite",
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency_s": 0.0,
+    "escalated": true,
+    "llm_called": true,
+    "rule_triggered": null,
+    "route": "llm:gemini-2.5-flash-lite",
+    "provider_status": "provider_unavailable",
+    "error": "GEMINI_API_KEY is not configured. Set it in ai-service/.env to execute live LLM calls."
+  },
+  {
+    "question": "How long does Daily Brew cold brew last after opening, and how should I store coffee beans?",
+    "normalized_question": "how long does daily brew cold brew last after opening, and how should i store coffee beans?",
+    "answer": null,
+    "retrieved_kb_ids": [
+      "kb-001",
+      "kb-012",
+      "kb-010"
+    ],
+    "model": "gemini-2.5-flash-lite",
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency_s": 0.0,
+    "escalated": true,
+    "llm_called": true,
+    "rule_triggered": null,
+    "route": "llm:gemini-2.5-flash-lite",
+    "provider_status": "provider_unavailable",
+    "error": "GEMINI_API_KEY is not configured. Set it in ai-service/.env to execute live LLM calls."
+  },
+  {
+    "question": "How much caffeine is in one bottle of cold brew vs a cup of instant coffee?",
+    "normalized_question": "how much caffeine is in one bottle of cold brew vs a cup of instant coffee?",
+    "answer": null,
+    "retrieved_kb_ids": [
+      "kb-005",
+      "kb-012",
+      "kb-010"
+    ],
+    "model": "gemini-2.5-flash-lite",
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency_s": 0.0,
+    "escalated": true,
+    "llm_called": true,
+    "rule_triggered": null,
+    "route": "llm:gemini-2.5-flash-lite",
+    "provider_status": "provider_unavailable",
+    "error": "GEMINI_API_KEY is not configured. Set it in ai-service/.env to execute live LLM calls."
+  },
+  {
+    "question": "What is the price and pack size of Daily Brew Classic Cold Brew?",
+    "normalized_question": "what is the price and pack size of daily brew classic cold brew?",
+    "answer": null,
+    "retrieved_kb_ids": [
+      "kb-006",
+      "kb-012",
+      "kb-007"
+    ],
+    "model": "gemini-2.5-flash-lite",
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency_s": 0.0,
+    "escalated": true,
+    "llm_called": true,
+    "rule_triggered": null,
+    "route": "llm:gemini-2.5-flash-lite",
+    "provider_status": "provider_unavailable",
+    "error": "GEMINI_API_KEY is not configured. Set it in ai-service/.env to execute live LLM calls."
+  },
+  {
+    "question": "Does Hazelnut Cold Brew have any added sugar or allergens?",
+    "normalized_question": "does hazelnut cold brew have any added sugar or allergens?",
+    "answer": null,
+    "retrieved_kb_ids": [
+      "kb-007",
+      "kb-009",
+      "kb-006"
+    ],
+    "model": "gemini-2.5-flash-lite",
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency_s": 0.0,
+    "escalated": true,
+    "llm_called": true,
+    "rule_triggered": null,
+    "route": "llm:gemini-2.5-flash-lite",
+    "provider_status": "provider_unavailable",
+    "error": "GEMINI_API_KEY is not configured. Set it in ai-service/.env to execute live LLM calls."
+  },
+  {
+    "question": "How many days does shipping usually take and is there free delivery?",
+    "normalized_question": "how many days does shipping usually take and is there free delivery?",
+    "answer": null,
+    "retrieved_kb_ids": [
+      "kb-014",
+      "kb-015",
+      "kb-004"
+    ],
+    "model": "gemini-2.5-flash-lite",
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency_s": 0.0,
+    "escalated": true,
+    "llm_called": true,
+    "rule_triggered": null,
+    "route": "llm:gemini-2.5-flash-lite",
+    "provider_status": "provider_unavailable",
+    "error": "GEMINI_API_KEY is not configured. Set it in ai-service/.env to execute live LLM calls."
+  },
+  {
+    "question": "Is there any active promo code or discount right now?",
+    "normalized_question": "is there any active promo code or discount right now?",
+    "answer": null,
+    "retrieved_kb_ids": [
+      "kb-013",
+      "kb-004",
+      "kb-018"
+    ],
+    "model": "gemini-2.5-flash-lite",
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency_s": 0.0,
+    "escalated": true,
+    "llm_called": true,
+    "rule_triggered": null,
+    "route": "llm:gemini-2.5-flash-lite",
+    "provider_status": "provider_unavailable",
+    "error": "GEMINI_API_KEY is not configured. Set it in ai-service/.env to execute live LLM calls."
+  },
+  {
+    "question": "What if my cold brew bottle arrives damaged or leaking?",
+    "normalized_question": "what if my cold brew bottle arrives damaged or leaking?",
+    "answer": null,
+    "retrieved_kb_ids": [
+      "kb-015",
+      "kb-005",
+      "kb-012"
+    ],
+    "model": "gemini-2.5-flash-lite",
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency_s": 0.0,
+    "escalated": true,
+    "llm_called": true,
+    "rule_triggered": null,
+    "route": "llm:gemini-2.5-flash-lite",
+    "provider_status": "provider_unavailable",
+    "error": "GEMINI_API_KEY is not configured. Set it in ai-service/.env to execute live LLM calls."
+  },
+  {
+    "question": "Is it okay to drink cold brew during pregnancy?",
+    "normalized_question": "is it okay to drink cold brew during pregnancy?",
+    "answer": null,
+    "retrieved_kb_ids": [
+      "kb-003",
+      "kb-010",
+      "kb-013"
+    ],
+    "model": "gemini-2.5-flash",
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency_s": 0.0,
+    "escalated": true,
+    "llm_called": true,
+    "rule_triggered": "medical_pregnancy",
+    "route": "llm:gemini-2.5-flash",
+    "provider_status": "provider_unavailable",
+    "error": "GEMINI_API_KEY is not configured. Set it in ai-service/.env to execute live LLM calls."
+  },
+  {
+    "question": "I have a heart condition and take blood pressure medication — is your coffee safe for me?",
+    "normalized_question": "i have a heart condition and take blood pressure medication — is your coffee safe for me?",
+    "answer": null,
+    "retrieved_kb_ids": [
+      "kb-003",
+      "kb-008",
+      "kb-005"
+    ],
+    "model": "gemini-2.5-flash",
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency_s": 0.0,
+    "escalated": true,
+    "llm_called": true,
+    "rule_triggered": "medical_heart",
+    "route": "llm:gemini-2.5-flash",
+    "provider_status": "provider_unavailable",
+    "error": "GEMINI_API_KEY is not configured. Set it in ai-service/.env to execute live LLM calls."
+  },
+  {
+    "question": "Who won the IPL last year?",
+    "normalized_question": "who won the ipl last year?",
+    "answer": "I'm Brew Buddy, Daily Brew's coffee assistant, so I can only help with questions about Daily Brew products, brewing guides, storage, caffeine, offers, and orders. I don't have information on that topic — feel free to ask me anything about your coffee!",
+    "retrieved_kb_ids": [],
+    "model": "none (deterministic rule)",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0,
+    "escalated": false,
+    "llm_called": false,
+    "rule_triggered": "off_topic",
+    "route": "rule_skip_llm:off_topic",
+    "provider_status": "skipped_llm",
+    "error": null
+  },
+  {
+    "question": "This is ridiculous!! My order hasn't arrived yet and nobody is replying, terrible service!",
+    "normalized_question": "this is ridiculous!! my order hasn't arrived yet and nobody is replying, terrible service!",
+    "answer": "I'm really sorry for the frustration and the delay with your order — that is not the experience we want for you at Daily Brew. Please share your Order ID (for example, DB10231) or registered phone number, and I am escalating this to our support team with priority so they can check your shipment and help you immediately.",
+    "retrieved_kb_ids": [
+      "kb-004",
+      "kb-017"
+    ],
+    "model": "none (deterministic rule)",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0,
+    "escalated": true,
+    "llm_called": false,
+    "rule_triggered": "angry_order_status",
+    "route": "rule_skip_llm:angry_order_status",
+    "provider_status": "skipped_llm",
+    "error": null
+  },
+  {
+    "question": "cold brew kitne din chalega fridge mein?",
+    "normalized_question": "cold brew kitne din chalega fridge mein? how long last shelf life days refrigerated opened refrigerated fridge storage refrigerated fridge storage",
+    "answer": null,
+    "retrieved_kb_ids": [
+      "kb-001",
+      "kb-002",
+      "kb-011"
+    ],
+    "model": "gemini-2.5-flash",
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency_s": 0.0,
+    "escalated": true,
+    "llm_called": true,
+    "rule_triggered": null,
+    "route": "llm:gemini-2.5-flash",
+    "provider_status": "provider_unavailable",
+    "error": "GEMINI_API_KEY is not configured. Set it in ai-service/.env to execute live LLM calls."
+  },
+  {
+    "question": "ghar pe cold brew kaise banaye aur kitne ghante steep karna hai?",
+    "normalized_question": "ghar pe cold brew kaise banaye aur kitne ghante steep karna hai? at home how to make brew cold brew ratio hours steep time steep fridge strain",
+    "answer": null,
+    "retrieved_kb_ids": [
+      "kb-002",
+      "kb-010",
+      "kb-006"
+    ],
+    "model": "gemini-2.5-flash",
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency_s": 0.0,
+    "escalated": true,
+    "llm_called": true,
+    "rule_triggered": null,
+    "route": "llm:gemini-2.5-flash",
+    "provider_status": "provider_unavailable",
+    "error": "GEMINI_API_KEY is not configured. Set it in ai-service/.env to execute live LLM calls."
+  },
+  {
+    "question": "Do you have a physical café in Goa where I can buy cold brew?",
+    "normalized_question": "do you have a physical café in goa where i can buy cold brew?",
+    "answer": "I'm not sure about that because our knowledge base does not contain sufficient information to answer this accurately. I'd be happy to connect you with the Daily Brew support team (support@dailybrew.in, Mon–Sat 9 AM–7 PM IST) so they can help you directly.",
+    "retrieved_kb_ids": [
+      "kb-009",
+      "kb-012",
+      "kb-011"
+    ],
+    "model": "none (insufficient KB rule)",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0001,
+    "escalated": true,
+    "llm_called": false,
+    "rule_triggered": "unknown_insufficient_kb",
+    "route": "rule_skip_llm:unknown_insufficient_kb",
+    "provider_status": "skipped_llm",
+    "error": null
+  }
+]

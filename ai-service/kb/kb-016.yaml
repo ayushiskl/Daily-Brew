@@ -1,0 +1,7 @@
+id: kb-016
+topic: orders
+text: >-
+  Orders can be cancelled or have their delivery address updated before
+  dispatch while the order is in packed status. Once an order is marked
+  shipped with a courier AWB, please reach out to our support team with your
+  Order ID so we can coordinate with the courier partner.

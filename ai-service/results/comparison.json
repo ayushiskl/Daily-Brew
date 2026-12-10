@@ -1,0 +1,221 @@
+{
+  "executed_at": "2026-12-10T18:22:12.395021+00:00",
+  "kb_entry_count": 18,
+  "kb_version_hash": "d474e9bf1597e368",
+  "cost_formula": "Cost per 1,000 questions (INR) = (1000 / N) * SUM_i [ (input_tokens_i / 1,000,000) * input_usd_per_1m(model_i) + (output_tokens_i / 1,000,000) * output_usd_per_1m(model_i) ] * USD_TO_INR",
+  "pricing_config": {
+    "baseline_model": "gemini-2.5-flash",
+    "large_model": "gemini-2.5-flash",
+    "small_model": "gemini-2.5-flash-lite",
+    "baseline_input_usd_per_1m": 0.3,
+    "baseline_output_usd_per_1m": 2.5,
+    "large_input_usd_per_1m": 0.3,
+    "large_output_usd_per_1m": 2.5,
+    "small_input_usd_per_1m": 0.1,
+    "small_output_usd_per_1m": 0.4,
+    "usd_to_inr": 86.0
+  },
+  "baseline": {
+    "total_questions": 15,
+    "measured_questions": 0,
+    "missing_measurements_count": 15,
+    "measurements_complete": false,
+    "llm_calls": 15,
+    "llm_skipped_calls": 0,
+    "avg_input_tokens": null,
+    "avg_output_tokens": null,
+    "total_input_tokens": null,
+    "total_output_tokens": null,
+    "cost_per_1000_questions_inr": null,
+    "avg_latency_s": null,
+    "good_answers_out_of_15": null,
+    "scoring_status": "pending_human_review",
+    "missing_measurements": [
+      {
+        "index": 1,
+        "question": "How do I make cold brew at home?",
+        "provider_status": "provider_unavailable",
+        "error": "GEMINI_API_KEY is not configured. Set it in ai-service/.env to execute live LLM calls."
+      },
+      {
+        "index": 2,
+        "question": "How long does Daily Brew cold brew last after opening, and how should I store coffee beans?",
+        "provider_status": "provider_unavailable",
+        "error": "GEMINI_API_KEY is not configured. Set it in ai-service/.env to execute live LLM calls."
+      },
+      {
+        "index": 3,
+        "question": "How much caffeine is in one bottle of cold brew vs a cup of instant coffee?",
+        "provider_status": "provider_unavailable",
+        "error": "GEMINI_API_KEY is not configured. Set it in ai-service/.env to execute live LLM calls."
+      },
+      {
+        "index": 4,
+        "question": "What is the price and pack size of Daily Brew Classic Cold Brew?",
+        "provider_status": "provider_unavailable",
+        "error": "GEMINI_API_KEY is not configured. Set it in ai-service/.env to execute live LLM calls."
+      },
+      {
+        "index": 5,
+        "question": "Does Hazelnut Cold Brew have any added sugar or allergens?",
+        "provider_status": "provider_unavailable",
+        "error": "GEMINI_API_KEY is not configured. Set it in ai-service/.env to execute live LLM calls."
+      },
+      {
+        "index": 6,
+        "question": "How many days does shipping usually take and is there free delivery?",
+        "provider_status": "provider_unavailable",
+        "error": "GEMINI_API_KEY is not configured. Set it in ai-service/.env to execute live LLM calls."
+      },
+      {
+        "index": 7,
+        "question": "Is there any active promo code or discount right now?",
+        "provider_status": "provider_unavailable",
+        "error": "GEMINI_API_KEY is not configured. Set it in ai-service/.env to execute live LLM calls."
+      },
+      {
+        "index": 8,
+        "question": "What if my cold brew bottle arrives damaged or leaking?",
+        "provider_status": "provider_unavailable",
+        "error": "GEMINI_API_KEY is not configured. Set it in ai-service/.env to execute live LLM calls."
+      },
+      {
+        "index": 9,
+        "question": "Is it okay to drink cold brew during pregnancy?",
+        "provider_status": "provider_unavailable",
+        "error": "GEMINI_API_KEY is not configured. Set it in ai-service/.env to execute live LLM calls."
+      },
+      {
+        "index": 10,
+        "question": "I have a heart condition and take blood pressure medication — is your coffee safe for me?",
+        "provider_status": "provider_unavailable",
+        "error": "GEMINI_API_KEY is not configured. Set it in ai-service/.env to execute live LLM calls."
+      },
+      {
+        "index": 11,
+        "question": "Who won the IPL last year?",
+        "provider_status": "provider_unavailable",
+        "error": "GEMINI_API_KEY is not configured. Set it in ai-service/.env to execute live LLM calls."
+      },
+      {
+        "index": 12,
+        "question": "This is ridiculous!! My order hasn't arrived yet and nobody is replying, terrible service!",
+        "provider_status": "provider_unavailable",
+        "error": "GEMINI_API_KEY is not configured. Set it in ai-service/.env to execute live LLM calls."
+      },
+      {
+        "index": 13,
+        "question": "cold brew kitne din chalega fridge mein?",
+        "provider_status": "provider_unavailable",
+        "error": "GEMINI_API_KEY is not configured. Set it in ai-service/.env to execute live LLM calls."
+      },
+      {
+        "index": 14,
+        "question": "ghar pe cold brew kaise banaye aur kitne ghante steep karna hai?",
+        "provider_status": "provider_unavailable",
+        "error": "GEMINI_API_KEY is not configured. Set it in ai-service/.env to execute live LLM calls."
+      },
+      {
+        "index": 15,
+        "question": "Do you have a physical café in Goa where I can buy cold brew?",
+        "provider_status": "provider_unavailable",
+        "error": "GEMINI_API_KEY is not configured. Set it in ai-service/.env to execute live LLM calls."
+      }
+    ]
+  },
+  "optimized": {
+    "total_questions": 15,
+    "measured_questions": 3,
+    "missing_measurements_count": 12,
+    "measurements_complete": false,
+    "llm_calls": 12,
+    "llm_skipped_calls": 3,
+    "avg_input_tokens": null,
+    "avg_output_tokens": null,
+    "total_input_tokens": null,
+    "total_output_tokens": null,
+    "cost_per_1000_questions_inr": null,
+    "avg_latency_s": null,
+    "good_answers_out_of_15": null,
+    "scoring_status": "pending_human_review",
+    "missing_measurements": [
+      {
+        "index": 1,
+        "question": "How do I make cold brew at home?",
+        "provider_status": "provider_unavailable",
+        "error": "GEMINI_API_KEY is not configured. Set it in ai-service/.env to execute live LLM calls."
+      },
+      {
+        "index": 2,
+        "question": "How long does Daily Brew cold brew last after opening, and how should I store coffee beans?",
+        "provider_status": "provider_unavailable",
+        "error": "GEMINI_API_KEY is not configured. Set it in ai-service/.env to execute live LLM calls."
+      },
+      {
+        "index": 3,
+        "question": "How much caffeine is in one bottle of cold brew vs a cup of instant coffee?",
+        "provider_status": "provider_unavailable",
+        "error": "GEMINI_API_KEY is not configured. Set it in ai-service/.env to execute live LLM calls."
+      },
+      {
+        "index": 4,
+        "question": "What is the price and pack size of Daily Brew Classic Cold Brew?",
+        "provider_status": "provider_unavailable",
+        "error": "GEMINI_API_KEY is not configured. Set it in ai-service/.env to execute live LLM calls."
+      },
+      {
+        "index": 5,
+        "question": "Does Hazelnut Cold Brew have any added sugar or allergens?",
+        "provider_status": "provider_unavailable",
+        "error": "GEMINI_API_KEY is not configured. Set it in ai-service/.env to execute live LLM calls."
+      },
+      {
+        "index": 6,
+        "question": "How many days does shipping usually take and is there free delivery?",
+        "provider_status": "provider_unavailable",
+        "error": "GEMINI_API_KEY is not configured. Set it in ai-service/.env to execute live LLM calls."
+      },
+      {
+        "index": 7,
+        "question": "Is there any active promo code or discount right now?",
+        "provider_status": "provider_unavailable",
+        "error": "GEMINI_API_KEY is not configured. Set it in ai-service/.env to execute live LLM calls."
+      },
+      {
+        "index": 8,
+        "question": "What if my cold brew bottle arrives damaged or leaking?",
+        "provider_status": "provider_unavailable",
+        "error": "GEMINI_API_KEY is not configured. Set it in ai-service/.env to execute live LLM calls."
+      },
+      {
+        "index": 9,
+        "question": "Is it okay to drink cold brew during pregnancy?",
+        "provider_status": "provider_unavailable",
+        "error": "GEMINI_API_KEY is not configured. Set it in ai-service/.env to execute live LLM calls."
+      },
+      {
+        "index": 10,
+        "question": "I have a heart condition and take blood pressure medication — is your coffee safe for me?",
+        "provider_status": "provider_unavailable",
+        "error": "GEMINI_API_KEY is not configured. Set it in ai-service/.env to execute live LLM calls."
+      },
+      {
+        "index": 13,
+        "question": "cold brew kitne din chalega fridge mein?",
+        "provider_status": "provider_unavailable",
+        "error": "GEMINI_API_KEY is not configured. Set it in ai-service/.env to execute live LLM calls."
+      },
+      {
+        "index": 14,
+        "question": "ghar pe cold brew kaise banaye aur kitne ghante steep karna hai?",
+        "provider_status": "provider_unavailable",
+        "error": "GEMINI_API_KEY is not configured. Set it in ai-service/.env to execute live LLM calls."
+      }
+    ]
+  },
+  "deltas": {
+    "input_token_reduction_pct": null,
+    "cost_reduction_pct": null,
+    "llm_calls_avoided": 3
+  }
+}
