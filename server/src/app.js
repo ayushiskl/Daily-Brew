@@ -4,6 +4,8 @@ import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import { env } from "./config/env.js";
 import healthRoutes from "./routes/healthRoutes.js";
+import productRoutes from "./routes/productRoutes.js";
+import offerRoutes from "./routes/offerRoutes.js";
 import { errorHandler, notFoundHandler } from "./middlewares/errorHandler.js";
 
 const app = express();
@@ -33,6 +35,8 @@ const apiLimiter = rateLimit({
 
 app.use("/api", apiLimiter);
 app.use("/api", healthRoutes);
+app.use("/api", productRoutes);
+app.use("/api", offerRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

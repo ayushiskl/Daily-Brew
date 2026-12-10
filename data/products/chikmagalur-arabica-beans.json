@@ -1,0 +1,121 @@
+{
+  "productId": "prod-arabica-beans",
+  "name": "Single-Estate Arabica Beans",
+  "packSize": "250 g · Medium-Dark Roast",
+  "slug": "chikmagalur-arabica-beans",
+  "category": "Coffee Beans",
+  "categorySlug": "coffee-beans",
+  "featured": true,
+  "badge": "Fresh Roast",
+  "tastingNotes": "Cocoa Nib · Brown Sugar · Balanced Acidity",
+  "description": "High-altitude 100% Arabica harvested from shade-grown estates in Chikmagalur and roasted weekly in small batches. Ideal for 1:8 home cold brew steeping, French press, pour-over, or Moka pot rituals.",
+  "images": [
+    {
+      "imageKey": "arabicaBeans",
+      "alt": "Daily Brew Single-Estate Arabica whole coffee beans spilling beside matte espresso pouch",
+      "caption": "250 g Nitrogen-Flushed Pouch"
+    },
+    {
+      "imageKey": "brandStoryRoastery",
+      "alt": "Freshly roasted Arabica beans in hammered copper scoop",
+      "caption": "Small-Batch Weekly Roast"
+    },
+    {
+      "imageKey": "brewingExperience",
+      "alt": "Coarse-ground Arabica beans ready for 1:8 cold brew steeping",
+      "caption": "Coarse Grind Ready for Cold Brew"
+    }
+  ],
+  "price": 399,
+  "mrp": 450,
+  "discount": 11,
+  "benefits": [
+    {
+      "title": "Roasted Fresh Every Week",
+      "description": "Packed immediately in one-way valve pouches so peak cocoa and caramelized-sugar aromatics arrive at your kitchen.",
+      "icon": "flame"
+    },
+    {
+      "title": "Engineered for 1:8 Home Cold Brew",
+      "description": "Medium-dark roast profile developed specifically to extract deep chocolate sweetness during 12–16 hour cold steeps.",
+      "icon": "clock"
+    },
+    {
+      "title": "100% Traceable Chikmagalur Arabica",
+      "description": "Sourced directly from 1,350m elevation shade-grown farms in Karnataka with zero robusta filler.",
+      "icon": "leaf"
+    }
+  ],
+  "ingredients": {
+    "summary": "100% Single-Estate Roasted Arabica Coffee Beans (Chikmagalur, Karnataka). Whole bean or coarse grind.",
+    "items": ["100% Single-Estate Arabica Coffee Beans (Medium-Dark Roast)"],
+    "dietaryTags": ["100% Arabica", "Single Estate", "Zero Additives", "Vegan"],
+    "nutrition": {
+      "servingSize": "18 g brew dose",
+      "caffeineMg": 135,
+      "caloriesKcal": 2,
+      "addedSugarGrams": 0
+    }
+  },
+  "howToServe": [
+    {
+      "step": "01",
+      "title": "Home Cold Brew (1:8 Ratio)",
+      "instruction": "Mix 1 part coarse-ground coffee with 8 parts cold filtered water, steep in the fridge for 12–16 hours, then strain cleanly."
+    },
+    {
+      "step": "02",
+      "title": "French Press Ritual",
+      "instruction": "Steep 18 g coarse coffee in 270 ml hot water (92°C) for 4 minutes, plunge gently, and pour immediately."
+    },
+    {
+      "step": "03",
+      "title": "Store Airtight for Freshness",
+      "instruction": "Keep beans in an airtight container away from direct sunlight and finish within 4 weeks of opening."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How should I store Daily Brew coffee beans after opening?",
+      "answer": "Store coffee beans in an airtight container away from heat and sunlight. For peak aroma, finish within 4 weeks of opening."
+    },
+    {
+      "question": "What ratio should I use to make cold brew at home?",
+      "answer": "Mix 1 part coarse-ground coffee with 8 parts cold water, steep in the refrigerator for 12–16 hours, and strain through a fine filter."
+    },
+    {
+      "question": "What roast level are these beans?",
+      "answer": "They are a balanced medium-dark roast crafted to highlight dark cocoa and brown sugar notes without burnt bitterness."
+    },
+    {
+      "question": "Can I use these beans for hot pour-over or Moka pot too?",
+      "answer": "Yes! Adjust your grind size to medium for pour-over or medium-fine for Moka pot and enjoy rich chocolatey body hot or iced."
+    }
+  ],
+  "rating": {
+    "average": 4.9,
+    "count": 192
+  },
+  "reviews": [
+    {
+      "id": "rev-ab-1",
+      "author": "Rohit K.",
+      "city": "Mumbai",
+      "rating": 5,
+      "date": "2026-11-21",
+      "verified": true,
+      "title": "Café-level home cold brew every week",
+      "comment": "Used the exact 1:8 steep guide for 14 hours in my fridge — insanely smooth dark chocolate body with zero sourness."
+    },
+    {
+      "id": "rev-ab-2",
+      "author": "Ananya P.",
+      "city": "Chennai",
+      "rating": 5,
+      "date": "2026-11-15",
+      "verified": true,
+      "title": "Roasted just days before delivery",
+      "comment": "The aroma when opening the valve bag fills the whole kitchen. Works brilliantly in both French press and cold brew."
+    }
+  ]
+}

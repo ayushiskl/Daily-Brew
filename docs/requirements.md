@@ -228,7 +228,7 @@ The hiring team evaluates submissions across 5 axes, followed by a **60-minute l
 
 ## 7. Proposed Modular Architecture (Summary)
 
-*(Detailed diagrams, schemas, contracts, and data flows are defined in [architecture.md](file:///c:/Users/amans/Desktop/Ayushi-GIT/GutBasket-Project/architecture.md).)*
+*(Detailed diagrams, schemas, contracts, and data flows are defined in [architecture.md](./architecture.md).)*
 
 ```text
 React + Vite + Tailwind Frontend (Storefront + Admin Support Dashboard)

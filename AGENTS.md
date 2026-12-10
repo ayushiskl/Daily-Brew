@@ -1,7 +1,7 @@
 # AGENTS.md — Permanent Engineering Instructions for Daily Brew
 
 > **Audience**: Google Antigravity AI Agents (and any AI coding assistant operating in this repository).
-> **Authority**: Read this file before planning or writing any code. Always consult [requirements.md](file:///c:/Users/amans/Desktop/Ayushi-GIT/GutBasket-Project/docs/requirements.md), [design.md](file:///c:/Users/amans/Desktop/Ayushi-GIT/GutBasket-Project/docs/design.md), [architecture.md](file:///c:/Users/amans/Desktop/Ayushi-GIT/GutBasket-Project/docs/architecture.md), and [implementation_plan.md](file:///c:/Users/amans/Desktop/Ayushi-GIT/GutBasket-Project/docs/implementation_plan.md) as the authoritative specifications.
+> **Authority**: Read this file before planning or writing any code. Always consult [requirements.md](docs/requirements.md), [design.md](docs/design.md), [architecture.md](docs/architecture.md), and [implementation_plan.md](docs/implementation_plan.md) as the authoritative specifications.
 
 ---
 

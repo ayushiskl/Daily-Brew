@@ -1,0 +1,135 @@
+{
+  "productId": "prod-hazelnut-cold-brew",
+  "name": "Daily Brew Hazelnut Cold Brew",
+  "packSize": "200 ml × 6 pack",
+  "slug": "hazelnut-cold-brew",
+  "category": "Cold Brew",
+  "categorySlug": "cold-brew",
+  "featured": true,
+  "badge": "Fan Favorite",
+  "tastingNotes": "Toasted Piedmont Hazelnut · Caramelized Cocoa · Silky Finish",
+  "description": "Our velvety 16-hour cold-steeped Chikmagalur Arabica gently infused with natural roasted hazelnut essence. Warm nutty aromatics meet crisp dark-roast clarity — delivering indulgent café-style flavor with zero syrups and zero added sugar.",
+  "images": [
+    {
+      "imageKey": "hazelnutColdBrew",
+      "alt": "Daily Brew Hazelnut Cold Brew 200 ml glass bottle beside toasted hazelnuts and roasted coffee beans",
+      "caption": "200 ml × 6 Roasted Hazelnut Pack"
+    },
+    {
+      "imageKey": "heroColdBrew",
+      "alt": "Iced Hazelnut Cold Brew swirling over crystal ice cubes",
+      "caption": "Crisp Nutty Pour Over Ice"
+    },
+    {
+      "imageKey": "brandStoryRoastery",
+      "alt": "Small-batch medium-dark Arabica beans freshly roasted at Daily Brew",
+      "caption": "Small-Batch Arabica Base"
+    }
+  ],
+  "price": 570,
+  "mrp": 630,
+  "discount": 10,
+  "benefits": [
+    {
+      "title": "Natural Roasted Hazelnut Infusion",
+      "description": "Crafted with pure natural roasted hazelnut extract for warm toasted nuttiness without artificial syrups or cloying aftertaste.",
+      "icon": "sparkles"
+    },
+    {
+      "title": "Guilt-Free Café Indulgence",
+      "description": "Zero added sugar, zero dairy, and under 6 kcal per bottle — enjoy dessert-like hazelnut aroma in a clean everyday cold brew.",
+      "icon": "leaf"
+    },
+    {
+      "title": "Smooth 150 mg Energy Lift",
+      "description": "16-hour cold extraction preserves gentle sweetness and 150 mg natural Arabica caffeine without harsh hot-brew bitterness.",
+      "icon": "zap"
+    }
+  ],
+  "ingredients": {
+    "summary": "Cold-filtered RO water, 100% Single-Estate Roasted Arabica Coffee, Natural Roasted Hazelnut Extract. Contains no added sugar, no artificial sweeteners, and no preservatives.",
+    "items": [
+      "Cold-Filtered RO Water",
+      "100% Single-Estate Chikmagalur Arabica Coffee",
+      "Natural Roasted Hazelnut Extract (<0.4%)"
+    ],
+    "dietaryTags": ["100% Vegan", "Zero Sugar", "Natural Flavor", "Contains Tree Nut Extract"],
+    "nutrition": {
+      "servingSize": "200 ml (1 bottle)",
+      "caffeineMg": 150,
+      "caloriesKcal": 6,
+      "addedSugarGrams": 0
+    }
+  },
+  "howToServe": [
+    {
+      "step": "01",
+      "title": "Serve Straight Chilled",
+      "instruction": "Refrigerate at 2–6°C. Pour over generous ice cubes to highlight the crisp toasted hazelnut aroma right from the first sip."
+    },
+    {
+      "step": "02",
+      "title": "Iced Hazelnut Oat Latte",
+      "instruction": "Combine 150 ml Hazelnut Cold Brew with 60 ml cold barista oat milk over ice for a creamy, sugar-free specialty latte."
+    },
+    {
+      "step": "03",
+      "title": "Afternoon Espresso Tonic",
+      "instruction": "Layer 100 ml Hazelnut Cold Brew gently over chilled botanical tonic water and ice for a sparkling nutty refresher."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Is Daily Brew Hazelnut Cold Brew sweetened with syrup?",
+      "answer": "Not at all. We use natural roasted hazelnut extract with zero added sugar and zero artificial sweeteners, so you taste genuine toasted hazelnut and rich Arabica coffee."
+    },
+    {
+      "question": "Does Hazelnut Cold Brew contain real nuts or nut allergens?",
+      "answer": "It is infused with natural roasted hazelnut extract. If you have a tree-nut allergy, please review the ingredients carefully or choose our unflavored Classic Cold Brew instead."
+    },
+    {
+      "question": "How long does an opened bottle stay fresh in the fridge?",
+      "answer": "Keep refrigerated at 2–6°C and consume within 7 days of opening to preserve the toasted hazelnut aromatics and smooth cold-brew finish."
+    },
+    {
+      "question": "Is the caffeine content the same as Classic Cold Brew?",
+      "answer": "Yes! Each 200 ml bottle contains approximately 150 mg of natural caffeine from our 16-hour cold-steeped Chikmagalur Arabica base."
+    }
+  ],
+  "rating": {
+    "average": 4.8,
+    "count": 164
+  },
+  "reviews": [
+    {
+      "id": "rev-hcb-1",
+      "author": "Meera S.",
+      "city": "New Delhi",
+      "rating": 5,
+      "date": "2026-11-26",
+      "verified": true,
+      "title": "Nutty aroma without artificial sweetness",
+      "comment": "Most hazelnut coffees taste like liquid candy. Daily Brew nailed the balance — real toasted hazelnut aroma with crisp unsweetened cold brew underneath."
+    },
+    {
+      "id": "rev-hcb-2",
+      "author": "Kabir D.",
+      "city": "Hyderabad",
+      "rating": 5,
+      "date": "2026-11-18",
+      "verified": true,
+      "title": "Unreal as an iced oat latte",
+      "comment": "A splash of cold oat milk turns this into a ₹350 café drink in 15 seconds. Ordering my third 6-pack this month."
+    },
+    {
+      "id": "rev-hcb-3",
+      "author": "Riya T.",
+      "city": "Bengaluru",
+      "rating": 4,
+      "date": "2026-11-10",
+      "verified": true,
+      "title": "Super smooth afternoon pick-me-up",
+      "comment": "Great roasted hazelnut scent the second you pop the cap. Very gentle on the stomach compared to hot espresso."
+    }
+  ]
+}

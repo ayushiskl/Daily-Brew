@@ -1,0 +1,42 @@
+[
+  {
+    "offerId": "offer-winter-brew15",
+    "title": "Flat 15% OFF with code BREW15",
+    "description": "Save 15% on Daily Brew Cold Brew 6-packs and freshly roasted Arabica beans. Free cold-chain delivery on orders above ₹499.",
+    "promoCode": "BREW15",
+    "startDate": "2026-12-01T00:00:00+05:30",
+    "endDate": "2026-12-31T23:59:59+05:30",
+    "isActive": true,
+    "priority": 10
+  },
+  {
+    "offerId": "offer-expired-autumn",
+    "title": "Autumn Harvest 20% OFF with code AUTUMN20",
+    "description": "Seasonal autumn promotion (automatically hidden because endDate is in the past).",
+    "promoCode": "AUTUMN20",
+    "startDate": "2026-10-01T00:00:00+05:30",
+    "endDate": "2026-10-31T23:59:59+05:30",
+    "isActive": true,
+    "priority": 20
+  },
+  {
+    "offerId": "offer-upcoming-newyear",
+    "title": "New Year Buy 2 Get 1 Free with code BREW2027",
+    "description": "Upcoming scheduled campaign (automatically hidden until startDate).",
+    "promoCode": "BREW2027",
+    "startDate": "2027-01-01T00:00:00+05:30",
+    "endDate": "2027-01-15T23:59:59+05:30",
+    "isActive": true,
+    "priority": 15
+  },
+  {
+    "offerId": "offer-disabled-vip",
+    "title": "VIP 30% OFF with code VIP30",
+    "description": "Manually disabled campaign (automatically hidden even within dates).",
+    "promoCode": "VIP30",
+    "startDate": "2026-12-01T00:00:00+05:30",
+    "endDate": "2026-12-31T23:59:59+05:30",
+    "isActive": false,
+    "priority": 50
+  }
+]

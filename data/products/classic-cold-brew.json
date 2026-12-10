@@ -1,0 +1,134 @@
+{
+  "productId": "prod-classic-cold-brew",
+  "name": "Daily Brew Classic Cold Brew",
+  "packSize": "200 ml × 6 pack",
+  "slug": "classic-cold-brew",
+  "category": "Cold Brew",
+  "categorySlug": "cold-brew",
+  "featured": true,
+  "badge": "Best Seller",
+  "tastingNotes": "Dark Chocolate · Roasted Almond · Velvet Finish",
+  "description": "Our signature ready-to-drink cold brew, slow-steeped for 16 hours in chilled filtered water using shade-grown single-estate Chikmagalur 100% Arabica beans. Naturally smooth, remarkably low in acidity, and bottled without a single gram of added sugar or preservatives.",
+  "images": [
+    {
+      "imageKey": "classicColdBrew",
+      "alt": "Daily Brew Classic Cold Brew 200 ml amber glass bottle on warm travertine stone",
+      "caption": "200 ml × 6 Cold-Chain Pack"
+    },
+    {
+      "imageKey": "heroColdBrew",
+      "alt": "Daily Brew Classic Cold Brew poured over crystal ice with espresso crema swirl",
+      "caption": "Velvety Pour Over Ice"
+    },
+    {
+      "imageKey": "brewingExperience",
+      "alt": "16-hour cold extraction carafe and coarse Arabica coffee grounds",
+      "caption": "16-Hour Cold Steep Craft"
+    }
+  ],
+  "price": 540,
+  "mrp": 600,
+  "discount": 10,
+  "benefits": [
+    {
+      "title": "16-Hour Cold Extraction",
+      "description": "Slow cold steeping unlocks deep cocoa and roasted-almond sweetness with up to 65% less acidity than hot-brewed coffee.",
+      "icon": "clock"
+    },
+    {
+      "title": "Zero Added Sugar or Preservatives",
+      "description": "Just pure cold-filtered water and 100% single-estate Chikmagalur Arabica — clean specialty fuel with under 5 kcal per bottle.",
+      "icon": "leaf"
+    },
+    {
+      "title": "150 mg Clean Natural Caffeine",
+      "description": "Each 200 ml bottle delivers steady, jitter-free focus equivalent to a double espresso shot, ready to pour in seconds.",
+      "icon": "zap"
+    }
+  ],
+  "ingredients": {
+    "summary": "Cold-filtered RO water, 100% Single-Estate Roasted Arabica Coffee (Chikmagalur, Karnataka). Contains no added sugar, no dairy, and no artificial preservatives.",
+    "items": [
+      "Cold-Filtered RO Water",
+      "100% Single-Estate Chikmagalur Arabica Coffee (Medium-Dark Coarse Roast)"
+    ],
+    "dietaryTags": ["100% Vegan", "Zero Sugar", "No Preservatives", "Low Acid"],
+    "nutrition": {
+      "servingSize": "200 ml (1 bottle)",
+      "caffeineMg": 150,
+      "caloriesKcal": 4,
+      "addedSugarGrams": 0
+    }
+  },
+  "howToServe": [
+    {
+      "step": "01",
+      "title": "Chill & Shake Gently",
+      "instruction": "Keep bottles refrigerated at 2–6°C. Give your bottle a gentle invert before opening so the natural coffee aromatics blend evenly."
+    },
+    {
+      "step": "02",
+      "title": "Pour Over Crystal Ice",
+      "instruction": "Fill a heavy tumbler with 4–5 clear ice cubes and pour 200 ml of Classic Cold Brew straight over ice for a crisp black café pour."
+    },
+    {
+      "step": "03",
+      "title": "Customize Your Ritual",
+      "instruction": "Enjoy black as crafted, or top with 50 ml chilled oat milk, almond milk, or a twist of fresh orange peel for a citrus tonic spritz."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How should I store Daily Brew Classic Cold Brew and how long does it last?",
+      "answer": "Keep Daily Brew cold brew refrigerated at 2–6°C at all times. Once a bottle is opened, finish it within 7 days for peak flavor and freshness."
+    },
+    {
+      "question": "How much caffeine is in one 200 ml bottle?",
+      "answer": "One 200 ml bottle of Daily Brew Classic Cold Brew contains approximately 150 mg of natural caffeine — comparable to a café double espresso."
+    },
+    {
+      "question": "Does Classic Cold Brew contain any added sugar, milk, or preservatives?",
+      "answer": "No. Classic Cold Brew is brewed exclusively with cold-filtered water and 100% Chikmagalur Arabica beans. It is completely unsweetened, vegan, and preservative-free."
+    },
+    {
+      "question": "How fast do orders ship and arrive across India?",
+      "answer": "Orders ship within 1–2 business days from our Bengaluru roastery in insulated packaging. Delivery typically takes 3–7 business days depending on your pin code."
+    }
+  ],
+  "rating": {
+    "average": 4.9,
+    "count": 248
+  },
+  "reviews": [
+    {
+      "id": "rev-ccb-1",
+      "author": "Asha R.",
+      "city": "Bengaluru",
+      "rating": 5,
+      "date": "2026-11-24",
+      "verified": true,
+      "title": "Zero bitterness, pure chocolatey smoothness",
+      "comment": "I used to spend ₹260 a day at cafés for iced Americanos. One bottle of Classic Cold Brew over ice tastes even cleaner and smoother with zero sour aftertaste."
+    },
+    {
+      "id": "rev-ccb-2",
+      "author": "Vikram M.",
+      "city": "Mumbai",
+      "rating": 5,
+      "date": "2026-11-19",
+      "verified": true,
+      "title": "Best morning desk ritual",
+      "comment": "Love that it has 150 mg caffeine with zero added sugar. Arrived chilled and well-packed; the 6-pack lasts me a full workweek."
+    },
+    {
+      "id": "rev-ccb-3",
+      "author": "Neha K.",
+      "city": "Pune",
+      "rating": 5,
+      "date": "2026-11-12",
+      "verified": true,
+      "title": "Incredible with oat milk",
+      "comment": "Rich enough that it never gets watered down when you add ice and oat milk. Easily my favorite Indian specialty cold brew."
+    }
+  ]
+}

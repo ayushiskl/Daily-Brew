@@ -1,6 +1,6 @@
 # Daily Brew — System Architecture Specification (`architecture.md`)
 
-> **Scope**: End-to-end technical architecture for **Daily Brew** integrating the Customer Storefront (Part A), Brew Buddy AI Microservice & Evaluation Engine (Part B), and Internal Order Tracking & Support Dashboard (Part C), aligned with [requirements.md](file:///c:/Users/amans/Desktop/Ayushi-GIT/GutBasket-Project/requirements.md) and [design.md](file:///c:/Users/amans/Desktop/Ayushi-GIT/GutBasket-Project/design.md).
+> **Scope**: End-to-end technical architecture for **Daily-Brew** integrating the Customer Storefront (Part A), Brew Buddy AI Microservice & Evaluation Engine (Part B), and Internal Order Tracking & Support Dashboard (Part C), aligned with [requirements.md](./requirements.md) and [design.md](./design.md).
 
 ---
 

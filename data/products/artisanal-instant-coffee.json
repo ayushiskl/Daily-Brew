@@ -1,0 +1,116 @@
+{
+  "productId": "prod-instant-coffee",
+  "name": "Artisanal Micro-Ground Instant",
+  "packSize": "100 g Smoked Glass Jar",
+  "slug": "artisanal-instant-coffee",
+  "category": "Instant Coffee",
+  "categorySlug": "instant-coffee",
+  "featured": true,
+  "badge": "Everyday Ritual",
+  "tastingNotes": "Smooth Espresso Crema · Caramelized Sugar · Clean Finish",
+  "description": "Freeze-dried 100% Arabica specialty crystals blended with micro-ground roasted coffee for café-grade crema in 10 seconds flat. Dissolves effortlessly in both hot water and chilled milk.",
+  "images": [
+    {
+      "imageKey": "instantCoffee",
+      "alt": "Daily Brew Artisanal Micro-Ground Instant Coffee smoked glass jar and ceramic espresso cup",
+      "caption": "100 g Reusable Smoked Glass Jar"
+    },
+    {
+      "imageKey": "brandStoryRoastery",
+      "alt": "Single-estate Chikmagalur Arabica roasted beans used for Daily Brew instant crystals",
+      "caption": "100% Arabica Freeze-Dried"
+    }
+  ],
+  "price": 249,
+  "mrp": 299,
+  "discount": 17,
+  "benefits": [
+    {
+      "title": "Dissolves Hot or Cold in 10 Seconds",
+      "description": "Freeze-dried specialty crystals melt cleanly in ice-cold water or milk for effortless iced lattes on busy mornings.",
+      "icon": "sparkles"
+    },
+    {
+      "title": "Gentle 60 mg Caffeine Per Cup",
+      "description": "Balanced everyday energy ideal for a smooth second afternoon cup without over-caffeination.",
+      "icon": "zap"
+    },
+    {
+      "title": "100% Pure Arabica, Zero Chicory",
+      "description": "No chicory fillers, no added sugar, and no burnt spray-dried aftertaste — just crisp specialty coffee convenience.",
+      "icon": "leaf"
+    }
+  ],
+  "ingredients": {
+    "summary": "100% Freeze-Dried Pure Arabica Coffee Crystals with 5% Micro-Ground Roasted Arabica. Zero chicory, zero added sugar.",
+    "items": ["95% Freeze-Dried Pure Arabica Coffee", "5% Micro-Ground Roasted Arabica Coffee"],
+    "dietaryTags": ["Zero Chicory", "Zero Sugar", "100% Arabica", "Vegan"],
+    "nutrition": {
+      "servingSize": "2 g (1 tsp) in 180 ml",
+      "caffeineMg": 60,
+      "caloriesKcal": 2,
+      "addedSugarGrams": 0
+    }
+  },
+  "howToServe": [
+    {
+      "step": "01",
+      "title": "Classic Hot Americano",
+      "instruction": "Stir 1 heaped teaspoon (2 g) into 180 ml hot water (85–90°C) for a clean, aromatic cup with golden crema."
+    },
+    {
+      "step": "02",
+      "title": "10-Second Iced Latte",
+      "instruction": "Whisk 1.5 teaspoons with 30 ml cold water, pour over ice, and top with 150 ml chilled milk or oat milk."
+    },
+    {
+      "step": "03",
+      "title": "Seal Tightly After Use",
+      "instruction": "Keep the brass lid tightly sealed in a cool, dry cabinet away from moisture to keep crystals crisp."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How much caffeine is in one cup of Daily Brew Instant Coffee?",
+      "answer": "One cup (made with 1 teaspoon / 2 g) of Daily Brew Instant Coffee contains about 60 mg of caffeine."
+    },
+    {
+      "question": "Does it contain any chicory or sugar?",
+      "answer": "No — our Artisanal Instant Coffee is 100% pure Arabica with zero chicory and zero added sugar."
+    },
+    {
+      "question": "Can I mix it directly in cold milk or cold water?",
+      "answer": "Yes! Because the crystals are freeze-dried rather than spray-dried, they dissolve rapidly in cold water or chilled milk."
+    },
+    {
+      "question": "How many cups does one 100 g jar make?",
+      "answer": "Each 100 g jar yields approximately 50 specialty cups at the recommended 2 g serving size."
+    }
+  ],
+  "rating": {
+    "average": 4.7,
+    "count": 135
+  },
+  "reviews": [
+    {
+      "id": "rev-ic-1",
+      "author": "Siddharth G.",
+      "city": "Gurugram",
+      "rating": 5,
+      "date": "2026-11-23",
+      "verified": true,
+      "title": "Finally an instant coffee that tastes like real Arabica",
+      "comment": "Zero sourness and dissolves instantly in chilled milk. Keeps my travel mornings sorted when I don't have my cold brew bottles."
+    },
+    {
+      "id": "rev-ic-2",
+      "author": "Priya N.",
+      "city": "Kochi",
+      "rating": 5,
+      "date": "2026-11-14",
+      "verified": true,
+      "title": "Love the 60 mg light afternoon lift",
+      "comment": "Perfect 4 PM cup without ruining sleep, and the smoked glass jar looks gorgeous on the kitchen counter."
+    }
+  ]
+}
