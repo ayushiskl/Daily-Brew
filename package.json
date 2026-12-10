@@ -1,0 +1,17 @@
+{
+  "name": "daily-brew",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Daily Brew — D2C Specialty Coffee Storefront & AI-Powered Support Operations",
+  "scripts": {
+    "install:client": "npm --prefix client install",
+    "install:server": "npm --prefix server install",
+    "install:all": "npm --prefix client install && npm --prefix server install",
+    "dev:client": "npm --prefix client run dev",
+    "dev:server": "npm --prefix server run dev",
+    "dev:ai": "python -m uvicorn app.main:app --app-dir ai-service --reload --port 8000",
+    "build:client": "npm --prefix client run build",
+    "test:client": "npm --prefix client test",
+    "test:server": "npm --prefix server test"
+  }
+}

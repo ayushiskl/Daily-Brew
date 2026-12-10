@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+.venv/
+ai-service/.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Environment & Secrets (NEVER commit real keys)
+.env
+.env.local
+.env.*.local
+client/.env
+server/.env
+ai-service/.env
+
+# Build outputs
+dist/
+client/dist/
+build/
+coverage/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+npm-debug.log*
