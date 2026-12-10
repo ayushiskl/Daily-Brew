@@ -60,7 +60,16 @@ export function AdminOrdersPage() {
     }
   }, [searchParams]);
 
-  const isSearching = debouncedSearch.trim().length >= 2;
+  const trimmedSearch = debouncedSearch.trim();
+  const phoneDigits = trimmedSearch.replace(/\D/g, "");
+  const isSearching =
+    searchMode === "phone"
+      ? phoneDigits.length >= 10
+      : searchMode === "awb"
+      ? trimmedSearch.length >= 3
+      : trimmedSearch.length >= 2;
+  const isPartialSearchHint =
+    trimmedSearch.length > 0 && !isSearching;
 
   const loadData = () => {
     setLoading(true);
@@ -238,6 +247,16 @@ export function AdminOrdersPage() {
             className="flex-1"
           />
         </div>
+
+        {isPartialSearchHint && (
+          <p className="mt-2 text-xs text-caramel-600">
+            {searchMode === "phone"
+              ? "Enter all 10 digits to search by phone number (e.g. 9876500011)."
+              : searchMode === "awb"
+              ? "Enter at least 3 characters to search by AWB."
+              : "Enter at least 2 characters to search."}
+          </p>
+        )}
 
         <div className="mt-3 flex flex-wrap items-center gap-1.5">
           <span className="text-[11px] font-semibold uppercase tracking-wider text-espresso-muted">

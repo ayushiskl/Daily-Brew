@@ -20,7 +20,15 @@ const asOfSchema = z
 const searchQuerySchema = z
   .object({
     q: z.string().trim().min(2).max(60).optional(),
-    phone: z.string().trim().min(7).max(20).optional(),
+    phone: z
+      .string()
+      .trim()
+      .min(7, "Enter at least 7 digits for phone search.")
+      .max(20)
+      .refine((v) => v.replace(/\D/g, "").length >= 10, {
+        message: "Phone number must contain at least 10 digits.",
+      })
+      .optional(),
     orderId: z.string().trim().min(2).max(40).optional(),
     awb: z.string().trim().min(3).max(40).optional(),
     asOf: asOfSchema,

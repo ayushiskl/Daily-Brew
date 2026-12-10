@@ -45,6 +45,9 @@ export function getOfferLifecycleStatus(offer, now = new Date()) {
   if (Number.isNaN(startMs) || Number.isNaN(endMs) || Number.isNaN(nowMs)) {
     return "invalid";
   }
+  if (endMs < startMs) {
+    return "invalid";
+  }
   if (nowMs < startMs) {
     return "scheduled";
   }
