@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #faf5ee;
+    color: #1e120c;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+}
+
+@layer utilities {
+  .bg-coffee-paper {
+    background-color: #faf5ee;
+    background-image:
+      radial-gradient(circle at 88% 12%, rgba(200, 138, 75, 0.13) 0%, rgba(250, 245, 238, 0) 48%),
+      radial-gradient(circle at 10% 82%, rgba(46, 28, 19, 0.05) 0%, rgba(250, 245, 238, 0) 45%);
+  }
+
+  .hero-espresso-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(18, 10, 7, 0.62) 0%,
+      rgba(18, 10, 7, 0.82) 68%,
+      rgba(18, 10, 7, 0.94) 100%
+    );
+  }
+
+  @media (min-width: 768px) {
+    .hero-espresso-overlay {
+      background: linear-gradient(
+        105deg,
+        rgba(18, 10, 7, 0.9) 0%,
+        rgba(30, 18, 12, 0.72) 48%,
+        rgba(30, 18, 12, 0.28) 100%
+      );
+    }
+  }
+
+  .offer-banner-gradient {
+    background: linear-gradient(90deg, #1e120c 0%, #3a2216 55%, #5a3520 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,40 @@
+import express from "express";
+import cors from "cors";
+import helmet from "helmet";
+import rateLimit from "express-rate-limit";
+import { env } from "./config/env.js";
+import healthRoutes from "./routes/healthRoutes.js";
+import { errorHandler, notFoundHandler } from "./middlewares/errorHandler.js";
+
+const app = express();
+
+app.use(helmet());
+app.use(
+  cors({
+    origin: env.CORS_ORIGIN.split(",").map((o) => o.trim()),
+    credentials: true,
+  })
+);
+app.use(express.json({ limit: "1mb" }));
+
+const apiLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 120,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    error: {
+      code: "RATE_LIMIT_EXCEEDED",
+      message: "Too many requests. Please slow down and try again shortly.",
+    },
+  },
+});
+
+app.use("/api", apiLimiter);
+app.use("/api", healthRoutes);
+
+app.use(notFoundHandler);
+app.use(errorHandler);
+
+export default app;
