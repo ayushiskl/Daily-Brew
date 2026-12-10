@@ -1,6 +1,9 @@
 import { connectDatabase, disconnectDatabase } from "../config/db.js";
 import { Product } from "../models/Product.js";
 import { Offer } from "../models/Offer.js";
+import { Customer } from "../models/Customer.js";
+import { Order } from "../models/Order.js";
+import { SupportTicket } from "../models/SupportTicket.js";
 import {
   loadProductsFromJson,
   syncProductsToDatabase,
@@ -9,8 +12,9 @@ import {
   loadOffersFromJson,
   syncOffersToDatabase,
 } from "../services/offerService.js";
+import { importSupportCsvsToMongo } from "../services/csvImportService.js";
 
-async function seedPartA() {
+async function seedAll() {
   const connected = await connectDatabase();
   if (!connected) {
     console.error("[seed] MongoDB is not reachable. Start MongoDB and retry.");
@@ -18,8 +22,14 @@ async function seedPartA() {
   }
 
   try {
-    await Product.syncIndexes();
-    await Offer.syncIndexes();
+    // Ensure all production indexes exist before/after seeding
+    await Promise.all([
+      Product.syncIndexes(),
+      Offer.syncIndexes(),
+      Customer.syncIndexes(),
+      Order.syncIndexes(),
+      SupportTicket.syncIndexes(),
+    ]);
 
     const products = await loadProductsFromJson();
     await syncProductsToDatabase(products);
@@ -27,15 +37,24 @@ async function seedPartA() {
     const offers = await loadOffersFromJson();
     await syncOffersToDatabase(offers);
 
+    const csvReport = await importSupportCsvsToMongo();
+
     console.log(
-      `[seed] Seeded ${products.length} products and ${offers.length} offers with synced indexes.`
+      `[seed] Seeded ${products.length} products, ${offers.length} offers, ` +
+        `${csvReport.customersImported} customers, ${csvReport.ordersImported} orders, ` +
+        `and ${csvReport.ticketsImported} support tickets with synced indexes.`
     );
+    if (csvReport.skippedOrders.length || csvReport.skippedTickets.length) {
+      console.warn(
+        `[seed] Skipped invalid CSV rows: orders=${csvReport.skippedOrders.length}, tickets=${csvReport.skippedTickets.length}`
+      );
+    }
   } finally {
     await disconnectDatabase();
   }
 }
 
-seedPartA().catch((err) => {
+seedAll().catch((err) => {
   console.error("[seed] Failed:", err);
   process.exit(1);
 });

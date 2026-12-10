@@ -1,0 +1,25 @@
+{
+  "generated_at": "2026-12-10T23:56:09",
+  "seed": 20261210,
+  "orders": {
+    "total": 1000,
+    "starter_ids": [
+      "DB10231",
+      "DB10232",
+      "DB10233",
+      "DB10234"
+    ],
+    "synthetic_id_range": "DB20001..DB20996",
+    "synthetic_count": 996,
+    "delayed_shipped_synthetic_count": 68
+  },
+  "tickets": {
+    "total": 60,
+    "starter_ids": [
+      "T501",
+      "T502"
+    ],
+    "synthetic_id_range": "T601..T658",
+    "synthetic_count": 58
+  }
+}
