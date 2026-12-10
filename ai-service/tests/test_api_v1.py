@@ -61,3 +61,13 @@ def test_metrics_endpoint_returns_runtime_counters():
     payload = response.json()
     assert "runtime_stats" in payload
     assert payload["runtime_stats"]["kb_entries"] >= 15
+
+
+def test_rejects_mismatched_internal_service_key():
+    response = client.get(
+        "/api/v1/metrics",
+        headers={"X-Internal-Service-Key": "wrong-forged-key"},
+    )
+    assert response.status_code == 401
+    assert response.json()["success"] is False
+

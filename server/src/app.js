@@ -25,7 +25,7 @@ app.use(express.json({ limit: "1mb" }));
 
 const apiLimiter = rateLimit({
   windowMs: 60 * 1000,
-  max: 120,
+  max: env.NODE_ENV === "production" ? 200 : 600,
   standardHeaders: true,
   legacyHeaders: false,
   message: {
@@ -37,7 +37,22 @@ const apiLimiter = rateLimit({
   },
 });
 
+const aiChatLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 30,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    error: {
+      code: "AI_RATE_LIMIT_EXCEEDED",
+      message: "Too many Brew Buddy requests. Please wait a moment and try again.",
+    },
+  },
+});
+
 app.use("/api", apiLimiter);
+app.use("/api/ai/chat", aiChatLimiter);
 app.use("/api", healthRoutes);
 app.use("/api", productRoutes);
 app.use("/api", offerRoutes);

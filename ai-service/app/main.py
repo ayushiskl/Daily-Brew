@@ -1,14 +1,15 @@
 from __future__ import annotations
 
+import hmac
 import json
 import logging
 import time
 import uuid
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
-from typing import Any
+from typing import Any, Optional
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
@@ -81,6 +82,33 @@ app = FastAPI(
 def _ensure_initialized() -> None:
     if not _runtime_state["entries"] or _runtime_state["buddy"] is None:
         _initialize_service_state()
+
+
+def verify_internal_service_key(
+    x_internal_service_key: Optional[str] = Header(default=None),
+) -> None:
+    """
+    Verifies X-Internal-Service-Key for internal service-to-service protection.
+    - Rejects any mismatched key with 401 (constant-time comparison).
+    - Requires the header strictly whenever INTERNAL_SERVICE_KEY is configured
+      to a non-default secret (leaving standalone local Swagger testing ergonomic).
+    """
+    expected = settings.internal_service_key
+    is_custom_secret = bool(expected and expected != "dev-internal-key")
+
+    if x_internal_service_key is None:
+        if is_custom_secret:
+            raise HTTPException(
+                status_code=401,
+                detail="Missing X-Internal-Service-Key header.",
+            )
+        return
+
+    if not hmac.compare_digest(x_internal_service_key, expected):
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid X-Internal-Service-Key header.",
+        )
 
 
 @app.middleware("http")
@@ -165,7 +193,12 @@ def health_check() -> HealthResponse:
     )
 
 
-@app.post("/api/v1/chat", response_model=ChatResponse, tags=["Brew Buddy"])
+@app.post(
+    "/api/v1/chat",
+    response_model=ChatResponse,
+    tags=["Brew Buddy"],
+    dependencies=[Depends(verify_internal_service_key)],
+)
 def chat(payload: ChatRequest) -> ChatResponse:
     """
     Answer a customer question using either the optimized Brew Buddy pipeline
@@ -222,7 +255,11 @@ def chat(payload: ChatRequest) -> ChatResponse:
     return response
 
 
-@app.post("/api/v1/evaluate", tags=["Evaluation"])
+@app.post(
+    "/api/v1/evaluate",
+    tags=["Evaluation"],
+    dependencies=[Depends(verify_internal_service_key)],
+)
 def run_evaluation(_payload: EvaluateRequest | None = None) -> dict[str, Any]:
     """
     Runs the 15-question benchmark across both original baseline.py and
@@ -237,7 +274,12 @@ def run_evaluation(_payload: EvaluateRequest | None = None) -> dict[str, Any]:
     }
 
 
-@app.get("/api/v1/metrics", response_model=MetricsResponse, tags=["Evaluation"])
+@app.get(
+    "/api/v1/metrics",
+    response_model=MetricsResponse,
+    tags=["Evaluation"],
+    dependencies=[Depends(verify_internal_service_key)],
+)
 def get_metrics() -> MetricsResponse:
     """Returns live service telemetry and the latest persisted benchmark comparison."""
     _ensure_initialized()
@@ -268,6 +310,7 @@ def get_metrics() -> MetricsResponse:
     "/api/v1/knowledge-base",
     response_model=KnowledgeBaseResponse,
     tags=["Knowledge Base"],
+    dependencies=[Depends(verify_internal_service_key)],
 )
 def get_knowledge_base() -> KnowledgeBaseResponse:
     """Returns all validated knowledge base records and metadata."""

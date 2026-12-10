@@ -304,7 +304,13 @@ export function AdminAssistantPage() {
               aria-label="Customer query"
               className="min-h-[44px] flex-1 rounded-[10px] border border-beige-300 bg-white px-3.5 text-sm text-espresso-900 placeholder:text-espresso-muted/70 focus:border-caramel-500 focus:outline-none focus:ring-2 focus:ring-caramel-500/25"
             />
-            <Button type="submit" variant="primary" size="md" loading={sending}>
+            <Button
+              type="submit"
+              variant="primary"
+              size="md"
+              loading={sending}
+              aria-label="Send message"
+            >
               <Send className="h-4 w-4" aria-hidden="true" />
               <span className="hidden sm:inline">Send</span>
             </Button>

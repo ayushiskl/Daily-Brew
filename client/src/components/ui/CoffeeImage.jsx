@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { COFFEE_FALLBACK_SVG } from "../../assets/images";
 
 export function CoffeeImage({
@@ -8,12 +8,17 @@ export function CoffeeImage({
   containerClassName = "",
   priority = false,
 }) {
+  const imgRef = useRef(null);
   const [loaded, setLoaded] = useState(false);
   const [imgSrc, setImgSrc] = useState(src || COFFEE_FALLBACK_SVG);
 
   useEffect(() => {
     setImgSrc(src || COFFEE_FALLBACK_SVG);
-    setLoaded(false);
+    if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
+      setLoaded(true);
+    } else {
+      setLoaded(false);
+    }
   }, [src]);
 
   return (
@@ -25,6 +30,7 @@ export function CoffeeImage({
         />
       )}
       <img
+        ref={imgRef}
         src={imgSrc}
         alt={alt}
         loading={priority ? "eager" : "lazy"}

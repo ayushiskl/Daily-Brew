@@ -75,6 +75,7 @@ const orderSchema = new mongoose.Schema(
 
 // Mandatory indexes for Part C & 1-lakh (100,000) order scalability:
 orderSchema.index({ orderId: 1 }, { unique: true });
+orderSchema.index({ createdAt: -1 });
 orderSchema.index({ customerPhone: 1, createdAt: -1 });
 orderSchema.index({ customer: 1, createdAt: -1 });
 orderSchema.index({ awb: 1 }, { sparse: true });
