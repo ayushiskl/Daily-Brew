@@ -8,6 +8,8 @@ import productRoutes from "./routes/productRoutes.js";
 import offerRoutes from "./routes/offerRoutes.js";
 import orderRoutes from "./routes/orderRoutes.js";
 import ticketRoutes from "./routes/ticketRoutes.js";
+import aiRoutes from "./routes/aiRoutes.js";
+import dashboardRoutes from "./routes/dashboardRoutes.js";
 import { errorHandler, notFoundHandler } from "./middlewares/errorHandler.js";
 
 const app = express();
@@ -41,6 +43,8 @@ app.use("/api", productRoutes);
 app.use("/api", offerRoutes);
 app.use("/api", orderRoutes);
 app.use("/api", ticketRoutes);
+app.use("/api", aiRoutes);
+app.use("/api", dashboardRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

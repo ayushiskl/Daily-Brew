@@ -8,9 +8,9 @@ const NAV_LINKS = [
   { label: "Home", to: "/" },
   { label: "Shop All", to: "/products" },
   { label: "Classic Cold Brew", to: "/products/classic-cold-brew" },
-  { label: "Hazelnut Cold Brew", to: "/products/hazelnut-cold-brew" },
   { label: "Offers", to: "/offers" },
   { label: "About", to: "/about" },
+  { label: "FAQ", to: "/faq" },
 ];
 
 export function Navbar() {
@@ -94,7 +94,7 @@ export function Navbar() {
 
         <div className="flex items-center gap-2 sm:gap-3">
           <Link
-            to="/admin"
+            to="/admin/dashboard"
             className={`hidden items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold tracking-wide transition sm:inline-flex ${
               overDarkHero
                 ? "border-cream-100/30 text-cream-50 hover:border-caramel-500 hover:bg-espresso-800/80"
@@ -160,7 +160,7 @@ export function Navbar() {
                 </Link>
               ))}
               <Link
-                to="/admin"
+                to="/admin/dashboard"
                 onClick={() => setDrawerOpen(false)}
                 className="mt-4 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-[10px] bg-caramel-500 px-4 text-sm font-semibold text-espresso-950"
               >

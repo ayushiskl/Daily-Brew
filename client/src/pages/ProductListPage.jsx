@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import { AlertCircle, RefreshCw } from "lucide-react";
 import { fetchProducts } from "../api/productsApi";
 import { useCart } from "../context/CartContext";
 import { StorefrontLayout } from "../components/storefront/StorefrontLayout";
 import { FeaturedProductsSection } from "../components/storefront/FeaturedProductsSection";
+import { Button } from "../components/ui/Button";
 
 const CATEGORY_TABS = [
   { slug: "all", label: "All Coffees" },
@@ -19,24 +21,23 @@ export function ProductListPage() {
 
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  useEffect(() => {
-    let active = true;
+  const loadProducts = () => {
     setLoading(true);
+    setError("");
     const params = activeCategory === "all" ? {} : { category: activeCategory };
     fetchProducts(params)
-      .then((data) => {
-        if (active) setProducts(data);
+      .then((data) => setProducts(data))
+      .catch((err) => {
+        setProducts([]);
+        setError(err.message || "Unable to fetch products right now.");
       })
-      .catch(() => {
-        if (active) setProducts([]);
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-    return () => {
-      active = false;
-    };
+      .finally(() => setLoading(false));
+  };
+
+  useEffect(() => {
+    loadProducts();
   }, [activeCategory]);
 
   const handleCategoryChange = (slug) => {
@@ -83,11 +84,24 @@ export function ProductListPage() {
         </div>
       </div>
 
-      <FeaturedProductsSection
-        products={products}
-        loading={loading}
-        onAddToBag={addItem}
-      />
+      {error ? (
+        <div className="mx-auto max-w-2xl px-4 py-16 text-center">
+          <div className="rounded-card border border-status-danger/30 bg-status-dangerBg p-6">
+            <AlertCircle className="mx-auto h-6 w-6 text-status-danger" aria-hidden="true" />
+            <p className="mt-2 text-sm text-espresso-900">{error}</p>
+            <Button variant="primary" size="sm" onClick={loadProducts} className="mt-4">
+              <RefreshCw className="h-4 w-4" aria-hidden="true" />
+              <span>Retry</span>
+            </Button>
+          </div>
+        </div>
+      ) : (
+        <FeaturedProductsSection
+          products={products}
+          loading={loading}
+          onAddToBag={addItem}
+        />
+      )}
     </StorefrontLayout>
   );
 }

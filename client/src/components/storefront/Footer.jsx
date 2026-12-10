@@ -89,7 +89,7 @@ export function Footer({ apiOnline }) {
               specialty food, not medicine.
             </p>
             <Link
-              to="/admin"
+              to="/admin/dashboard"
               className="mt-4 inline-flex items-center gap-2 rounded-full border border-caramel-500/40 bg-espresso-800 px-4 py-2 text-xs font-semibold text-caramel-200 transition hover:border-caramel-500 hover:bg-espresso-700"
             >
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />

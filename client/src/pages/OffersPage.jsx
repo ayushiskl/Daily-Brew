@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Check, Copy, Sparkles } from "lucide-react";
+import { AlertCircle, Check, Copy, RefreshCw, Sparkles } from "lucide-react";
 import { fetchActiveOffer } from "../api/offersApi";
 import { formatOfferDate } from "../utils/offerDateUtils";
 import { StorefrontLayout } from "../components/storefront/StorefrontLayout";
@@ -9,23 +9,23 @@ import { Button } from "../components/ui/Button";
 export function OffersPage() {
   const [activeOffers, setActiveOffers] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
   const [copiedId, setCopiedId] = useState(null);
 
-  useEffect(() => {
-    let active = true;
+  const loadOffers = () => {
+    setLoading(true);
+    setError("");
     fetchActiveOffer()
-      .then((state) => {
-        if (active) setActiveOffers(state?.activeOffers || []);
+      .then((state) => setActiveOffers(state?.activeOffers || []))
+      .catch((err) => {
+        setActiveOffers([]);
+        setError(err.message || "Could not load active promotions.");
       })
-      .catch(() => {
-        if (active) setActiveOffers([]);
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-    return () => {
-      active = false;
-    };
+      .finally(() => setLoading(false));
+  };
+
+  useEffect(() => {
+    loadOffers();
   }, []);
 
   const handleCopy = async (offer) => {
@@ -53,6 +53,15 @@ export function OffersPage() {
 
         {loading ? (
           <div className="mt-8 h-44 animate-pulse rounded-card bg-cream-100" />
+        ) : error ? (
+          <div className="mt-8 rounded-card border border-status-danger/30 bg-status-dangerBg p-6 text-center">
+            <AlertCircle className="mx-auto h-6 w-6 text-status-danger" aria-hidden="true" />
+            <p className="mt-2 text-sm text-espresso-900">{error}</p>
+            <Button variant="primary" size="sm" onClick={loadOffers} className="mt-4">
+              <RefreshCw className="h-4 w-4" aria-hidden="true" />
+              <span>Retry</span>
+            </Button>
+          </div>
         ) : activeOffers.length === 0 ? (
           <div className="mt-8 rounded-card border border-beige-200 bg-white p-10 text-center shadow-card">
             <Sparkles className="mx-auto h-8 w-8 text-caramel-500" aria-hidden="true" />
