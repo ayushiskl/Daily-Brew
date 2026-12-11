@@ -57,7 +57,7 @@ export function PromotionalBannerSection({ offersOverride, now }) {
               </p>
 
               <p className="mt-3 font-mono text-xs text-caramel-200/90">
-                Active Window: {formatOfferDate(activeOffer.startDate)} –{" "}
+                Valid {formatOfferDate(activeOffer.startDate)} –{" "}
                 {formatOfferDate(activeOffer.endDate)}
               </p>
             </div>

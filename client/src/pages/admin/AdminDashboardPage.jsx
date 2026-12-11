@@ -31,7 +31,7 @@ export function AdminDashboardPage() {
       .then((data) => setOverview(data))
       .catch((err) => {
         setOverview(null);
-        setError(err.message || "Unable to fetch dashboard metrics from MongoDB.");
+        setError(err.message || "Unable to fetch dashboard metrics right now.");
       })
       .finally(() => setLoading(false));
   };
@@ -72,7 +72,7 @@ export function AdminDashboardPage() {
   return (
     <AdminLayout
       title="Operations Dashboard"
-      subtitle="Live MongoDB order telemetry, support escalations, and Brew Buddy AI metrics"
+      subtitle="Live order overview, support escalations, and Brew Buddy insights"
     >
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs text-espresso-muted">
@@ -104,7 +104,7 @@ export function AdminDashboardPage() {
               value={kpis ? kpis.totalOrders.toLocaleString("en-IN") : "—"}
               subtext={
                 kpis
-                  ? `${kpis.totalCustomers} unique customers indexed in MongoDB`
+                  ? `${kpis.totalCustomers} unique customers on record`
                   : ""
               }
               icon={Package}
@@ -177,9 +177,9 @@ export function AdminDashboardPage() {
             <div className="lg:col-span-5">
               <ComparisonBarChart
                 title="Order Status Distribution"
-                subtitle="Live counts aggregated directly from MongoDB orders collection"
+                subtitle="Live breakdown across all Daily Brew orders"
                 items={orderStatusChartItems}
-                emptyMessage="Seed MongoDB to view order distribution."
+                emptyMessage="No orders available yet."
               />
 
               <div className="mt-5 rounded-panel border border-beige-200 bg-white p-5 shadow-sm">

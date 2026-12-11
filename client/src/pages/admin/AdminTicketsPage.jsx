@@ -72,7 +72,7 @@ export function AdminTicketsPage() {
       })
       .catch((err) => {
         setTickets([]);
-        setError(err.message || "Unable to load support tickets from MongoDB.");
+        setError(err.message || "Unable to load support tickets right now.");
       })
       .finally(() => setLoading(false));
   };
@@ -120,8 +120,8 @@ export function AdminTicketsPage() {
       });
       setSaveNotice(
         resolveOnSave
-          ? "Simulated internal reply logged and ticket marked resolved in MongoDB (no external WhatsApp/email transmitted)."
-          : "Simulated internal reply logged in MongoDB (no external WhatsApp/email transmitted)."
+          ? "Simulated internal reply saved and ticket marked resolved (no external WhatsApp/email transmitted)."
+          : "Simulated internal reply saved internally (no external WhatsApp/email transmitted)."
       );
       setTickets((prev) =>
         prev.map((t) => (t.ticketId === updated.ticketId ? updated : t))
@@ -365,7 +365,7 @@ export function AdminTicketsPage() {
 
                 {!selectedTicket.latestOrder ? (
                   <p className="mt-3 rounded-xl border border-dashed border-amber-300 bg-status-warningBg px-4 py-3 text-xs text-status-warning">
-                    No order record was found in MongoDB for phone number{" "}
+                    No order record was found for phone number{" "}
                     <span className="font-mono font-semibold">
                       {selectedTicket.customerPhone}
                     </span>
@@ -488,7 +488,7 @@ export function AdminTicketsPage() {
 
                 <p className="mt-3 rounded-lg bg-cream-100/80 px-3 py-2 text-[11px] text-espresso-muted">
                   <strong>Internal Simulation Notice:</strong> Logging a reply saves your edited
-                  text and optional resolved status inside Daily Brew&apos;s MongoDB ticket record
+                  text and optional resolved status inside Daily Brew&apos;s internal ticket record
                   only. It does <strong>not</strong> send an actual WhatsApp message or external email.
                 </p>
 

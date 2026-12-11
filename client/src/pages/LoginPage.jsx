@@ -171,7 +171,7 @@ export function LoginPage({ defaultRole = "customer" }) {
               </h1>
               <p className="mt-3 text-sm leading-relaxed text-cream-100/80">
                 {isAdminTab
-                  ? "Sign in with an Admin Support account to access Brew Buddy AI, 1,000+ indexed customer orders, delayed-shipment alerts, and ticket reply tools."
+                  ? "Sign in with an Admin Support account to access Brew Buddy, customer orders, delayed-shipment alerts, and ticket reply tools."
                   : "Sign in as a Customer to track your cold brew orders, check shipment status, or create a new Daily Brew account."}
               </p>
 
@@ -188,8 +188,8 @@ export function LoginPage({ defaultRole = "customer" }) {
                     <span>Customer Account</span>
                   </div>
                   <p className="mt-1.5 text-xs leading-relaxed text-cream-100/75">
-                    Browse storefront, apply active promo offers, and view your personal order
-                    history at <span className="font-mono text-cream-50">/account</span>.
+                    Browse our specialty coffees, redeem seasonal offers, and track your personal
+                    order history anytime.
                   </p>
                 </div>
 
@@ -205,15 +205,15 @@ export function LoginPage({ defaultRole = "customer" }) {
                     <span>Admin / Support Agent</span>
                   </div>
                   <p className="mt-1.5 text-xs leading-relaxed text-cream-100/75">
-                    Protected access to <span className="font-mono text-cream-50">/admin/*</span>{" "}
-                    — Order lookup, Open Tickets, Brew Buddy AI, and Benchmark Evaluation.
+                    Dedicated support workspace for order lookup, open tickets, Brew Buddy
+                    assistant, and service insights.
                   </p>
                 </div>
               </div>
             </div>
 
             <p className="mt-8 text-[11px] text-cream-100/55">
-              Secured with bcrypt password hashing and role-scoped JWT authentication.
+              Daily Brew Specialty Coffee · Small-batch roasted in Chikmagalur, India.
             </p>
           </div>
 
@@ -417,7 +417,7 @@ export function LoginPage({ defaultRole = "customer" }) {
             {/* Quick-Fill Demo Credentials Box */}
             <div className="mt-7 rounded-2xl border border-beige-200 bg-cream-50/80 p-4">
               <p className="text-[11px] font-semibold uppercase tracking-wider text-espresso-700">
-                Quick-Fill Seeded {isAdminTab ? "Admin" : "Customer"} Demo Credentials
+                Quick-Fill {isAdminTab ? "Admin" : "Customer"} Demo Accounts
               </p>
               <div className="mt-2.5 grid gap-2 sm:grid-cols-2">
                 {DEMO_ACCOUNTS[roleTab].map((acct) => (

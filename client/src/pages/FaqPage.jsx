@@ -31,7 +31,7 @@ export function FaqPage() {
       .catch((err) => {
         setError(
           err.message ||
-            "Could not load the Daily Brew Knowledge Base. Make sure the Express and FastAPI services are running."
+            "We couldn't load the FAQ answers right now. Please try again in a moment."
         );
       })
       .finally(() => setLoading(false));
@@ -65,8 +65,8 @@ export function FaqPage() {
             Frequently Asked Questions
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-espresso-muted sm:text-base">
-            Served live from Daily Brew&apos;s canonical Knowledge Base — the exact same grounded
-            source powering Brew Buddy.
+            Everything you need to know about our cold brews, roasting craft, storage care,
+            caffeine content, and delivery across India.
           </p>
 
           <div className="relative mt-6 max-w-xl">
@@ -130,7 +130,7 @@ export function FaqPage() {
           <div className="rounded-card border border-status-danger/30 bg-status-dangerBg p-6 text-center">
             <AlertCircle className="mx-auto h-7 w-7 text-status-danger" aria-hidden="true" />
             <h2 className="mt-3 font-serif text-xl font-semibold text-espresso-900">
-              Unable to Load Knowledge Base
+              Unable to Load FAQs
             </h2>
             <p className="mt-1.5 text-sm text-espresso-muted">{error}</p>
             <Button variant="primary" size="sm" onClick={loadKb} className="mt-5">
@@ -169,9 +169,6 @@ export function FaqPage() {
                 <div className="flex items-center justify-between gap-2">
                   <span className="rounded-full bg-cream-100 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-caramel-600">
                     {formatTopicLabel(entry.topic)}
-                  </span>
-                  <span className="font-mono text-[11px] text-espresso-muted">
-                    {entry.id}
                   </span>
                 </div>
                 <p className="mt-3 text-sm leading-relaxed text-espresso-800">

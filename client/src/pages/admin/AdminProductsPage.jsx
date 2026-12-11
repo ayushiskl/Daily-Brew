@@ -27,7 +27,7 @@ export function AdminProductsPage() {
         setOffers(offerData);
       })
       .catch((err) => {
-        setError(err.message || "Could not load products and offers from Express API.");
+        setError(err.message || "Could not load products and offers right now.");
       })
       .finally(() => setLoading(false));
   };
@@ -74,7 +74,7 @@ export function AdminProductsPage() {
     },
     {
       key: "content",
-      label: "JSON Sections",
+      label: "Product Details",
       render: (p) => (
         <span className="font-mono text-xs text-espresso-muted">
           {p.benefits?.length || 0} benefits · {p.faqs?.length || 0} FAQs ·{" "}
@@ -110,7 +110,7 @@ export function AdminProductsPage() {
     },
     {
       key: "window",
-      label: "Configured Schedule (offers.json)",
+      label: "Offer Schedule",
       render: (o) => (
         <span className="font-mono text-xs text-espresso-800">
           {formatOfferDate(o.startDate)} → {formatOfferDate(o.endDate)}
@@ -119,7 +119,7 @@ export function AdminProductsPage() {
     },
     {
       key: "flag",
-      label: "Config Active",
+      label: "Status",
       render: (o) => (
         <StatusBadge tone={o.isActive ? "success" : "disabled"}>
           {o.isActive ? "Enabled" : "Disabled"}
@@ -140,12 +140,11 @@ export function AdminProductsPage() {
   return (
     <AdminLayout
       title="Products & Promotional Offers"
-      subtitle="Live view of JSON-driven Part A products and date-gated offer configurations"
+      subtitle="Manage Daily Brew coffee blends and scheduled storefront promotions"
     >
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs text-espresso-muted">
-          Products read dynamically from <code className="font-mono">data/products/*.json</code>;
-          offers read from <code className="font-mono">data/offers.json</code> and sync to MongoDB.
+          Live catalog overview and active storefront promotional schedules.
         </p>
         <Button variant="ghost" size="sm" onClick={loadCatalog} loading={loading}>
           <RefreshCw className="h-3.5 w-3.5" />
@@ -165,7 +164,7 @@ export function AdminProductsPage() {
         <div className="space-y-8">
           <section>
             <h2 className="mb-3 font-serif text-xl font-semibold text-espresso-900">
-              JSON-Driven Coffee Catalog ({products.length})
+              Coffee Catalog ({products.length})
             </h2>
             <DataTable
               columns={productColumns}

@@ -42,13 +42,13 @@ export function OffersPage() {
     <StorefrontLayout>
       <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-caramel-600">
-          Date-Gated Roastery Deals
+          Roastery Exclusives
         </p>
         <h1 className="mt-2 font-serif text-3xl font-bold text-espresso-900 sm:text-4xl">
           Active Promotional Offers
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-espresso-muted sm:text-base">
-          Offers are evaluated dynamically from <code className="font-mono text-xs">offers.json</code>. Expired, disabled, and upcoming promotions hide automatically.
+          Enjoy limited-time seasonal savings on our small-batch cold brews and estate-roasted coffees.
         </p>
 
         {loading ? (

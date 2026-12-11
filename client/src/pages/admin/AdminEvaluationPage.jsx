@@ -37,7 +37,7 @@ export function AdminEvaluationPage() {
       .then((data) => setReport(data))
       .catch((err) => {
         setReport(null);
-        setError(err.message || "Could not load Part B evaluation results.");
+        setError(err.message || "Could not load evaluation results right now.");
       })
       .finally(() => setLoading(false));
   };
@@ -55,7 +55,7 @@ export function AdminEvaluationPage() {
     } catch (err) {
       setError(
         err.message ||
-          "Failed to run benchmark. Ensure the Python FastAPI service is running on port 8000."
+          "Failed to run benchmark. Please check that the assistant service is available."
       );
     } finally {
       setRunning(false);
@@ -131,7 +131,7 @@ export function AdminEvaluationPage() {
   return (
     <AdminLayout
       title="AI Evaluation Dashboard"
-      subtitle="Honest Baseline vs. Optimized Brew Buddy benchmarks fetched from Express → Python results"
+      subtitle="Baseline vs. Optimized Brew Buddy cost, token efficiency, and response quality"
     >
       {/* Controls & Transparency Banner */}
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">

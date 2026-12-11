@@ -105,7 +105,7 @@ export function AdminOrdersPage() {
         })
         .catch((err) => {
           setListRows([]);
-          setError(err.message || "Failed to load orders from MongoDB.");
+          setError(err.message || "Failed to load orders right now.");
         })
         .finally(() => setLoading(false));
     }

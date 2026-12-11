@@ -96,7 +96,7 @@ export function AdminAssistantPage() {
       );
     } catch (err) {
       const errMsg =
-        err.message || "Failed to reach Express -> Python FastAPI Brew Buddy service.";
+        err.message || "Brew Buddy is temporarily unreachable. Please try again in a moment.";
       setGlobalError(errMsg);
       setMessages((prev) =>
         prev.map((m) =>
@@ -115,7 +115,7 @@ export function AdminAssistantPage() {
   return (
     <AdminLayout
       title="Brew Buddy AI Assistant"
-      subtitle="Browser → Express API (/api/ai/chat) → Python FastAPI AI Microservice"
+      subtitle="Grounded customer-support assistant powered by Daily Brew's help center"
     >
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-panel border border-beige-200 bg-white px-4 py-3 shadow-sm">
         <div className="flex flex-wrap items-center gap-2">
@@ -131,7 +131,7 @@ export function AdminAssistantPage() {
                 : "border border-beige-300 bg-cream-50 text-espresso-800 hover:border-caramel-500"
             }`}
           >
-            Optimized Brew Buddy (BM25 + Rules)
+            Optimized Brew Buddy
           </button>
           <button
             type="button"
@@ -142,12 +142,12 @@ export function AdminAssistantPage() {
                 : "border border-beige-300 bg-cream-50 text-espresso-800 hover:border-caramel-500"
             }`}
           >
-            Preserved Baseline (Whole KB)
+            Standard Baseline
           </button>
         </div>
 
-        <span className="font-mono text-[11px] text-espresso-muted">
-          Proxy: Node Express → FastAPI (no keys exposed in client)
+        <span className="text-[11px] text-espresso-muted">
+          Grounded in verified Daily Brew policies
         </span>
       </div>
 
@@ -237,7 +237,7 @@ export function AdminAssistantPage() {
                       <div className="min-w-0 flex-1 rounded-2xl rounded-tl-sm border border-beige-200 bg-white px-3.5 py-2.5 text-sm text-espresso-900">
                         {turn.pending ? (
                           <p className="animate-pulse text-xs text-espresso-muted">
-                            Querying Brew Buddy via Express → FastAPI...
+                            Brew Buddy is composing a reply...
                           </p>
                         ) : turn.error && !resp?.answer ? (
                           <div className="text-xs text-status-danger">

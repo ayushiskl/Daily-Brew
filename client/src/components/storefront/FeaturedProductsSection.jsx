@@ -30,7 +30,7 @@ export function FeaturedProductsSection({
           <SectionHeading
             eyebrow="Signature Collection"
             title="Crafted for Every Morning Pour"
-            subtitle="All product specs, pricing, FAQs, and reviews load dynamically from JSON through the Daily Brew API."
+            subtitle="Slow-steeped cold brews, single-estate Chikmagalur beans, and artisanal instant blends roasted fresh in small batches."
           />
           <Link
             to="/products"

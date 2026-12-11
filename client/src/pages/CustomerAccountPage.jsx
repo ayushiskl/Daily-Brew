@@ -144,7 +144,7 @@ export function CustomerAccountPage() {
               <p className="mt-1 text-xs text-espresso-muted">
                 {user?.phone
                   ? `No orders were found under phone ${user.phone}.`
-                  : "Sign in with a seeded customer like asha@dailybrew.in or register with a phone number to see linked orders."}
+                  : "Once you place an order with your linked phone number, it will appear right here."}
               </p>
             </div>
           ) : (

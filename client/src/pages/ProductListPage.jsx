@@ -59,7 +59,8 @@ export function ProductListPage() {
             Small-Batch Specialty Coffee
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-espresso-muted sm:text-base">
-            Every blend loads live from its canonical JSON configuration through our Express API.
+            Explore our small-batch 16-hour cold brews, single-estate Chikmagalur Arabica beans,
+            and smooth artisanal instant blends.
           </p>
 
           <div className="mt-6 flex flex-wrap gap-2">

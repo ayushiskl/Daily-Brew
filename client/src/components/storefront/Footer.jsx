@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Coffee, ShieldCheck } from "lucide-react";
 
-export function Footer({ apiOnline }) {
+export function Footer() {
   return (
     <footer className="bg-espresso-900 text-cream-100">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
@@ -100,14 +100,9 @@ export function Footer({ apiOnline }) {
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs text-cream-100/60 sm:flex-row sm:items-center">
           <p>&copy; {new Date().getFullYear()} Daily Brew Specialty Coffee. All rights reserved.</p>
-          <div className="inline-flex items-center gap-2 font-mono">
-            <span
-              className={`h-2 w-2 rounded-full ${
-                apiOnline ? "bg-emerald-400" : "bg-caramel-500"
-              }`}
-            />
-            <span>{apiOnline ? "Express API Connected" : "Daily Brew Storefront"}</span>
-          </div>
+          <p className="text-cream-100/60">
+            Freshly roasted in Chikmagalur, India · Shipped chilled nationwide
+          </p>
         </div>
       </div>
     </footer>

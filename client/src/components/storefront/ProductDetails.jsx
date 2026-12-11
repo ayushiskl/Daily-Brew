@@ -94,7 +94,7 @@ export function ProductDetails({
           {switcherProducts.length > 1 && (
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="mr-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-espresso-muted">
-                Switch JSON Product:
+                Explore Blends:
               </span>
               {switcherProducts.map((item) => {
                 const isCurrent = item.slug === product.slug;
