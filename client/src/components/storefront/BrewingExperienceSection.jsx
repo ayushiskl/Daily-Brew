@@ -1,8 +1,7 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Clock, Snowflake } from "lucide-react";
 import { COFFEE_IMAGES } from "../../assets/images";
-import { CoffeeImage } from "../ui/CoffeeImage";
 import { SectionHeading } from "../ui/SectionHeading";
 
 const BREWING_STEPS = [
@@ -10,6 +9,8 @@ const BREWING_STEPS = [
     step: "01",
     title: "Coarse Grind, 1:8 Ratio",
     duration: "2 mins",
+    image: COFFEE_IMAGES.arabicaBeans,
+    imageAlt: "Freshly roasted Daily Brew Chikmagalur Arabica beans ready for coarse grinding",
     summary:
       "Combine 1 part coarse-ground Daily Brew Arabica with 8 parts chilled filtered water in a clean carafe.",
     tip: "Coarse grounds prevent over-extraction bitterness and keep the brew silky.",
@@ -18,6 +19,8 @@ const BREWING_STEPS = [
     step: "02",
     title: "Slow Cold Steep",
     duration: "12–16 hours",
+    image: COFFEE_IMAGES.brewingExperience,
+    imageAlt: "Home cold brew steeping carafe, crystal ice glass, and coarse coffee grounds",
     summary:
       "Cover and steep slowly in the refrigerator between 2–6°C for 12 to 16 hours to unlock natural sweetness.",
     tip: "Cold extraction yields up to 65% less acidity than hot-brewed coffee.",
@@ -26,6 +29,8 @@ const BREWING_STEPS = [
     step: "03",
     title: "Strain & Pour Over Ice",
     duration: "Serve chilled",
+    image: COFFEE_IMAGES.heroColdBrew,
+    imageAlt: "Chilled glass of Daily Brew cold brew poured over crystal ice",
     summary:
       "Double-strain into a glass jar. Pour over crystal ice, enjoy black, or finish with cold oat milk.",
     tip: "Keep refrigerated at 2–6°C and finish within 7 days of opening.",
@@ -33,6 +38,7 @@ const BREWING_STEPS = [
 ];
 
 export function BrewingExperienceSection() {
+  const prefersReducedMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
   const currentStep = BREWING_STEPS[activeIndex] || BREWING_STEPS[0];
 
@@ -107,11 +113,31 @@ export function BrewingExperienceSection() {
 
           <div className="lg:col-span-6">
             <div className="overflow-hidden rounded-card border border-beige-200 bg-white shadow-card">
-              <CoffeeImage
-                src={COFFEE_IMAGES.brewingExperience}
-                alt="Home cold brew steeping carafe, crystal ice glass, and coarse coffee grounds"
-                containerClassName="aspect-[3/2] w-full"
-              />
+              <div className="relative aspect-[3/2] w-full overflow-hidden bg-espresso-950">
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={currentStep.step}
+                    src={currentStep.image}
+                    alt={currentStep.imageAlt}
+                    initial={{ opacity: 0, scale: 1.06 }}
+                    animate={
+                      prefersReducedMotion
+                        ? { opacity: 1, scale: 1 }
+                        : { opacity: 1, scale: [1.02, 1.09, 1.02] }
+                    }
+                    exit={{ opacity: 0 }}
+                    transition={
+                      prefersReducedMotion
+                        ? { duration: 0.25 }
+                        : {
+                            opacity: { duration: 0.45 },
+                            scale: { duration: 14, repeat: Infinity, ease: "easeInOut" },
+                          }
+                    }
+                    className="h-full w-full object-cover will-change-transform"
+                  />
+                </AnimatePresence>
+              </div>
               <div className="p-5 sm:p-6">
                 <div className="flex items-start gap-3">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cream-100 text-caramel-600">

@@ -4,13 +4,12 @@ import { fetchProducts } from "../api/productsApi";
 import { useCart } from "../context/CartContext";
 import { StorefrontLayout } from "../components/storefront/StorefrontLayout";
 import { HeroSection } from "../components/storefront/HeroSection";
+import { TheArtOfCoffeeSection } from "../components/storefront/TheArtOfCoffeeSection";
+import { CraftedToPerfectionSection } from "../components/storefront/CraftedToPerfectionSection";
 import { FeaturedProductsSection } from "../components/storefront/FeaturedProductsSection";
-import { CategoryCardsSection } from "../components/storefront/CategoryCardsSection";
-import { BrandStorySection } from "../components/storefront/BrandStorySection";
-import { BrewingExperienceSection } from "../components/storefront/BrewingExperienceSection";
-import { PromotionalBannerSection } from "../components/storefront/PromotionalBannerSection";
-import { CustomerReviewsSection } from "../components/storefront/CustomerReviewsSection";
-import { NewsletterSection } from "../components/storefront/NewsletterSection";
+import { ThePerfectPourSection } from "../components/storefront/ThePerfectPourSection";
+import { MeetBrewBuddySection } from "../components/storefront/MeetBrewBuddySection";
+import { YourDailyRitualSection } from "../components/storefront/YourDailyRitualSection";
 import { Button } from "../components/ui/Button";
 
 export function HomePage() {
@@ -26,7 +25,7 @@ export function HomePage() {
       .then((data) => setProducts(data))
       .catch((err) => {
         setProducts([]);
-        setError(err.message || "Unable to load featured coffees from the backend API.");
+        setError(err.message || "Unable to load featured coffees right now.");
       })
       .finally(() => setLoadingProducts(false));
   };
@@ -37,10 +36,18 @@ export function HomePage() {
 
   return (
     <StorefrontLayout>
+      {/* Full-Screen Autoplaying Coffee Pour Hero */}
       <HeroSection />
 
+      {/* Section 1 – The Art of Coffee (Full-Width Roasting & Grinding Film) */}
+      <TheArtOfCoffeeSection />
+
+      {/* Section 2 – Crafted to Perfection (Scroll Parallax & Editorial Story) */}
+      <CraftedToPerfectionSection />
+
+      {/* Section 3 – Our Signature Collection (Live Backend Products) */}
       {error ? (
-        <section className="mx-auto max-w-3xl px-4 py-14 text-center">
+        <section id="featured-products" className="mx-auto max-w-3xl px-4 py-14 text-center">
           <div className="rounded-card border border-status-danger/30 bg-status-dangerBg p-6">
             <AlertCircle className="mx-auto h-6 w-6 text-status-danger" aria-hidden="true" />
             <p className="mt-2 text-sm font-medium text-espresso-900">{error}</p>
@@ -58,12 +65,14 @@ export function HomePage() {
         />
       )}
 
-      <CategoryCardsSection />
-      <BrandStorySection />
-      <BrewingExperienceSection />
-      <PromotionalBannerSection />
-      <CustomerReviewsSection />
-      <NewsletterSection />
+      {/* Section 4 – The Perfect Pour (Widescreen Cold Brew Pour Film) */}
+      <ThePerfectPourSection />
+
+      {/* Section 5 – Meet Brew Buddy (Interactive Floating AI Concierge Preview) */}
+      <MeetBrewBuddySection />
+
+      {/* Section 6 – Your Daily Ritual (Luxury Closing CTA -> Footer) */}
+      <YourDailyRitualSection />
     </StorefrontLayout>
   );
 }
