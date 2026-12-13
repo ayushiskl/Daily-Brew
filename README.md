@@ -1,6 +1,5 @@
 # Daily Brew — D2C Specialty Coffee Storefront & AI-Powered Support Platform
-
-> **Tech Intern Take-Home Assignment — Complete Full-Stack Implementation (Parts A, B, and C)**  
+ 
 > A premium D2C specialty coffee storefront paired with an internal AI-powered customer-support operations console built with **React + Vite + Tailwind CSS**, **Node.js + Express**, **MongoDB + Mongoose**, and a standalone **Python + FastAPI + Google Gemini** AI microservice.
 
 ---
