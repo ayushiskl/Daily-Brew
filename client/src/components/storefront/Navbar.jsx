@@ -50,13 +50,13 @@ export function Navbar() {
           : "bg-cream-50/95 text-espresso-900 backdrop-blur-md border-b border-beige-200 shadow-sm"
       }`}
     >
-      <div className="mx-auto flex h-[64px] max-w-7xl items-center justify-between px-4 sm:h-[72px] sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-[52px] max-w-7xl items-center justify-between px-4 sm:h-[56px] sm:px-6 lg:px-8">
         <Link
           to="/"
-          className="group inline-flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-caramel-500 rounded-md"
+          className="group inline-flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-caramel-500 rounded-md"
         >
           <span
-            className={`flex h-9 w-9 items-center justify-center rounded-full border transition-colors ${
+            className={`flex h-8 w-8 items-center justify-center rounded-full border transition-colors ${
               overDarkHero
                 ? "border-caramel-500/60 bg-espresso-900 text-caramel-200"
                 : "border-beige-300 bg-espresso-900 text-caramel-200"
@@ -64,17 +64,8 @@ export function Navbar() {
           >
             <Coffee className="h-4 w-4" aria-hidden="true" />
           </span>
-          <span className="flex flex-col">
-            <span className="font-serif text-xl font-bold leading-none tracking-tight">
-              Daily Brew
-            </span>
-            <span
-              className={`mt-0.5 text-[10px] font-semibold uppercase tracking-[0.2em] ${
-                overDarkHero ? "text-caramel-200/90" : "text-caramel-600"
-              }`}
-            >
-              Small-Batch Craft
-            </span>
+          <span className="font-serif text-xl font-bold leading-none tracking-tight">
+            Daily Brew
           </span>
         </Link>
 
@@ -161,7 +152,7 @@ export function Navbar() {
             <>
               <Link
                 to="/login?role=customer"
-                className={`hidden items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold tracking-wide transition sm:inline-flex ${
+                className={`hidden items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold tracking-wide transition sm:inline-flex ${
                   overDarkHero
                     ? "border-caramel-400/70 bg-caramel-500 text-espresso-950 hover:bg-caramel-400"
                     : "border-caramel-500 bg-caramel-500 text-espresso-950 hover:bg-caramel-400"
@@ -173,7 +164,7 @@ export function Navbar() {
 
               <Link
                 to="/login?role=admin"
-                className={`hidden items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold tracking-wide transition sm:inline-flex ${
+                className={`hidden items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold tracking-wide transition sm:inline-flex ${
                   overDarkHero
                     ? "border-cream-100/30 text-cream-50 hover:border-caramel-500 hover:bg-espresso-800/80"
                     : "border-beige-300 text-espresso-800 hover:border-espresso-900 hover:bg-cream-100"

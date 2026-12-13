@@ -1,3 +1,4 @@
+import { useLocation } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
 import { OfferBanner } from "./OfferBanner";
 import { Navbar } from "./Navbar";
@@ -6,10 +7,12 @@ import { CartDrawer } from "./CartDrawer";
 
 export function StorefrontLayout({ children }) {
   const { toastMessage } = useCart();
+  const location = useLocation();
+  const isLandingPage = location.pathname === "/";
 
   return (
     <div className="flex min-h-screen flex-col bg-coffee-paper text-espresso-900">
-      <OfferBanner />
+      {!isLandingPage && <OfferBanner />}
       <Navbar />
       <main className="flex-1">{children}</main>
       <Footer />

@@ -89,11 +89,17 @@ OFF_TOPIC_PATTERNS = [
     re.compile(r"\bcapital\s+of\b", re.IGNORECASE),
 ]
 
+GREETING_PATTERNS = [
+    re.compile(r"^\s*(hi|hello|hey|namaste|good\s+(morning|afternoon|evening)|hola|yo|sup)[!.\s?]*$", re.IGNORECASE),
+    re.compile(r"^\s*(who\s+are\s+you|what\s+can\s+you\s+do|help\s+me|how\s+can\s+you\s+help)[!.\s?]*$", re.IGNORECASE),
+]
+
 COFFEE_DOMAIN_HINT_RE = re.compile(
     r"\b(daily\s+brew|coffee|cold\s+brew|bean|beans|arabica|instant|hazelnut|"
     r"caffeine|brew|steep|fridge|bottle|order|shipping|delivery|refund|return|"
     r"promo|discount|brew15|support|pregnant|pregnancy|heart|medication|doctor|"
-    r"kitne|kaise|chalega|ghar)\b",
+    r"kitne|kaise|chalega|ghar|taste|flavor|flavour|milk|sugar|price|cost|buy|"
+    r"menu|product|products|recommend|best|strong|sweet|bitter|pack|drink)\b",
     re.IGNORECASE,
 )
 
@@ -118,6 +124,13 @@ ANGRY_ORDER_HANDOVER_MESSAGE = (
     "the experience we want for you at Daily Brew. Please share your Order ID "
     "(for example, DB10231) or registered phone number, and I am escalating this to our "
     "support team with priority so they can check your shipment and help you immediately."
+)
+
+GREETING_MESSAGE = (
+    "Hi! I'm Brew Buddy, your Daily Brew coffee assistant. I can help you with our "
+    "Classic & Hazelnut Cold Brews, Chikmagalur Arabica beans, Artisanal Instant Coffee, "
+    "home brewing ratios, fridge storage, caffeine info, active offers (like BREW15), and "
+    "order support. What would you like to know?"
 )
 
 OFF_TOPIC_MESSAGE = (
@@ -188,6 +201,17 @@ def evaluate_pre_rules(query: str) -> PreRuleDecision:
     angry = is_angry_customer(query)
     medical = classify_medical_category(query)
     order_status = is_order_status_query(query)
+
+    # 0. Friendly greeting / intro -> warm zero-LLM welcome
+    if any(p.search(query) for p in GREETING_PATTERNS):
+        return PreRuleDecision(
+            rule_triggered="greeting",
+            skip_llm=True,
+            fixed_answer=GREETING_MESSAGE,
+            fixed_kb_ids=[],
+            escalated=False,
+            is_angry=False,
+        )
 
     # 1. Personal order-status -> deterministic support handover without LLM call
     if order_status:
@@ -261,7 +285,10 @@ def evaluate_post_retrieval_unknown(
     Detects questions whose core answer is absent from the knowledge base
     (either zero/weak BM25 hits or out-of-KB physical retail/location queries).
     """
-    if not retrieved or retrieved[0].score < min_top_score:
+    has_coffee_domain = bool(COFFEE_DOMAIN_HINT_RE.search(query))
+    effective_min_score = 0.25 if has_coffee_domain else min_top_score
+
+    if not retrieved or retrieved[0].score < effective_min_score:
         return PreRuleDecision(
             rule_triggered="unknown_insufficient_kb",
             skip_llm=True,

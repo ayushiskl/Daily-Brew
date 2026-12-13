@@ -52,7 +52,7 @@ export function MetricCard({
           </span>
         )}
       </div>
-      <p className="mt-3 font-mono text-2xl font-bold tracking-tight text-espresso-900 sm:text-[28px]">
+      <p className="mt-3 break-words font-mono text-xl font-bold tracking-tight text-espresso-900 sm:text-2xl">
         {value}
       </p>
       {subtext && (

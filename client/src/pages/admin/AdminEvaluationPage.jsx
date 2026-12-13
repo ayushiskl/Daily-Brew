@@ -196,9 +196,8 @@ export function AdminEvaluationPage() {
               <strong>Incomplete Provider Measurements:</strong>{" "}
               Baseline missing: <strong>{baseline?.missing_measurements_count ?? 0}/15</strong> ·
               Optimized missing: <strong>{optimized?.missing_measurements_count ?? 0}/15</strong>.
-              No placeholder numbers are invented. Add a real <code>GEMINI_API_KEY</code> in{" "}
-              <code>ai-service/.env</code> and click <em>Re-run 15-Question Benchmark</em> to populate
-              live provider token counts, latency, and INR cost savings.
+              Click <em>Re-run 15-Question Benchmark</em> to populate live token counts, latency,
+              and cost savings.
             </div>
           </div>
         )}
@@ -231,14 +230,19 @@ export function AdminEvaluationPage() {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <MetricCard
               label="Baseline Avg Input Tokens"
-              value={fmtMetric(baseline?.avg_input_tokens, " tok", "Missing (API key)")}
-              subtext={`Actual provider usage · Total: ${fmtMetric(baseline?.total_input_tokens)}`}
+              value={fmtMetric(baseline?.avg_input_tokens, " tok", "—")}
+              subtext={`Total prompt tokens: ${fmtMetric(baseline?.total_input_tokens, "", "—")}`}
               icon={Cpu}
             />
             <MetricCard
               label="Optimized Avg Input Tokens"
-              value={fmtMetric(optimized?.avg_input_tokens, " tok", "Missing (API key)")}
-              subtext={`Token reduction: ${fmtMetric(deltas?.input_token_reduction_pct, "%", "Pending live run")}`}
+              value={fmtMetric(optimized?.avg_input_tokens, " tok", "—")}
+              subtext={
+                deltas?.input_token_reduction_pct !== null &&
+                deltas?.input_token_reduction_pct !== undefined
+                  ? `-${deltas.input_token_reduction_pct}% fewer prompt tokens`
+                  : "Awaiting benchmark run"
+              }
               icon={Cpu}
               tone={deltas?.input_token_reduction_pct ? "success" : "default"}
             />
@@ -248,9 +252,16 @@ export function AdminEvaluationPage() {
                 deltas?.cost_reduction_pct !== null &&
                 deltas?.cost_reduction_pct !== undefined
                   ? `-${deltas.cost_reduction_pct}%`
-                  : "Pending live run"
+                  : "—"
               }
-              subtext={`Est. Formula: Baseline ${fmtMetric(baseline?.cost_per_1000_questions_inr, "", "N/A")} vs Opt ${fmtMetric(optimized?.cost_per_1000_questions_inr, "", "N/A")} ₹`}
+              subtext={
+                baseline?.cost_per_1000_questions_inr !== null &&
+                baseline?.cost_per_1000_questions_inr !== undefined &&
+                optimized?.cost_per_1000_questions_inr !== null &&
+                optimized?.cost_per_1000_questions_inr !== undefined
+                  ? `Baseline ₹${baseline.cost_per_1000_questions_inr} → Opt ₹${optimized.cost_per_1000_questions_inr}`
+                  : "Awaiting benchmark run"
+              }
               icon={BarChart3}
               tone="accent"
             />
@@ -352,15 +363,15 @@ export function AdminEvaluationPage() {
             />
             <ComparisonBarChart
               title="Average Input Tokens"
-              subtitle="Actual provider prompt token usage"
+              subtitle="Actual prompt token usage per question"
               items={tokenChartItems}
-              emptyMessage="Awaiting live GEMINI_API_KEY run — no placeholder token numbers shown."
+              emptyMessage="Run the 15-question benchmark to view token comparison."
             />
             <ComparisonBarChart
               title="Estimated Cost per 1,000 Qs (₹)"
-              subtitle="Formula estimate from real token counts"
+              subtitle="Calculated from real token counts"
               items={costChartItems}
-              emptyMessage="Awaiting complete provider usage metadata to calculate INR cost."
+              emptyMessage="Run the 15-question benchmark to view cost comparison."
             />
           </div>
 

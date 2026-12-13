@@ -14,6 +14,7 @@ Never fabricates token usage or automatically declares AI answers correct.
 from __future__ import annotations
 
 import json
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Optional
@@ -208,6 +209,7 @@ def run_benchmark(
     optimized_provider: Optional[GeminiProvider] = None,
     questions_path: Optional[Path] = None,
     results_dir: Optional[Path] = None,
+    inter_request_delay_s: Optional[float] = None,
 ) -> dict[str, Any]:
     cfg = settings or get_settings()
     q_path = questions_path or (cfg.eval_path / "questions.txt")
@@ -223,11 +225,39 @@ def run_benchmark(
         if q.strip()
     ]
 
+    is_live_run = (
+        baseline_llm_callable is None
+        and optimized_provider is None
+        and cfg.llm_configured
+    )
+    delay_s = (
+        inter_request_delay_s
+        if inter_request_delay_s is not None
+        else (4.2 if is_live_run else 0.0)
+    )
+
+    # Ensure unconfigured Settings passed in unit tests never leak live .env key
+    effective_baseline_callable = baseline_llm_callable
+    if effective_baseline_callable is None and not cfg.llm_configured:
+        from app.llm_provider import LLMProviderError
+
+        def _unconfigured_baseline(_system: str, _user: str):
+            raise LLMProviderError(
+                "GEMINI_API_KEY is not configured.", status="provider_unavailable"
+            )
+
+        effective_baseline_callable = _unconfigured_baseline
+
     # 1. Run Original Baseline (untouched whole-KB behavior)
-    baseline_results = [
-        baseline_module.answer(q, llm_callable=baseline_llm_callable)
-        for q in questions
-    ]
+    baseline_results = []
+    for idx, q in enumerate(questions):
+        res = baseline_module.answer(q, llm_callable=effective_baseline_callable)
+        baseline_results.append(res)
+        if delay_s > 0 and idx < len(questions) - 1:
+            time.sleep(delay_s)
+
+    if delay_s > 0:
+        time.sleep(delay_s)
 
     # 2. Run Optimized Brew Buddy
     buddy = OptimizedBrewBuddy(
@@ -235,7 +265,12 @@ def run_benchmark(
         provider=optimized_provider or GeminiProvider(cfg),
         settings=cfg,
     )
-    optimized_results = [buddy.answer(q) for q in questions]
+    optimized_results = []
+    for idx, q in enumerate(questions):
+        res = buddy.answer(q)
+        optimized_results.append(res)
+        if delay_s > 0 and res.get("llm_called") and idx < len(questions) - 1:
+            time.sleep(delay_s)
 
     human_scores = _load_human_scores(res_dir)
     baseline_summary = summarize_results(

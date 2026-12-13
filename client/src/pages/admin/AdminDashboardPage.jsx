@@ -153,8 +153,8 @@ export function AdminDashboardPage() {
                 aiSummary
                   ? aiSummary.measurementsComplete
                     ? `Cost savings: ${aiSummary.costReductionPct}% (${aiSummary.kbEntryCount} KB entries)`
-                    : `Partial benchmark (${aiSummary.optimizedLlmCalls}/${aiSummary.baselineLlmCalls} LLM calls — awaiting live Gemini key)`
-                  : "Run evaluation on /admin/evaluation"
+                    : `Partial benchmark (${aiSummary.optimizedLlmCalls}/${aiSummary.baselineLlmCalls} LLM calls)`
+                  : "Run evaluation on AI Evaluation"
               }
               icon={Bot}
               tone="accent"
