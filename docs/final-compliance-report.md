@@ -14,8 +14,8 @@
 |---|---|---|---|---|---|
 | `AGENTS.md` (or `CLAUDE.md`) at repo root with structure, conventions, commands, guardrails | Process (Mandatory) | `AGENTS.md` | File inspection & rule enforcement check | **COMPLETE** | Present at project root with 12 guardrails, stack, structure, conventions, and run commands. |
 | `/ai-logs` folder with real exported AI transcripts | Process (Mandatory) | `ai-logs/antigravity-session-2026-12-10.jsonl`, `ai-logs/session-summary.md` | Raw JSONL export + secret scan | **COMPLETE** | Genuine 608-event Antigravity transcript exported verbatim; `SECRET_SCAN_MATCHES: 0`. |
-| `AI_NOTES.md` with 3 real AI mistakes caught/fixed + 1 personal decision against AI | Process (Mandatory) | `AI_NOTES.md` | Transcript cross-check | **PARTIAL** | All **3 genuine AI mistakes** are complete with log evidence; **Section 2 (1 personal decision & "why")** intentionally awaits user confirmation so rationale is not invented. |
-| `README.md` (<5 min setup, results, scaling, next week) | Process (Mandatory) | `README.md` | Content & command walkthrough audit | **PARTIAL** | All 19 sections, <5 min setup, live screenshots, 1-lakh scaling, Dubai & safe-release bonuses complete; Part B table awaits live `GEMINI_API_KEY` numbers + human grades. |
+| `AI_NOTES.md` with 3 real AI mistakes caught/fixed + 1 personal decision against AI | Process (Mandatory) | `AI_NOTES.md` | Transcript cross-check | **COMPLETE** | All **3 genuine AI mistakes** (CORS/rate-limit, misleading `0.0` partial benchmark avg, `npm --prefix` circular dependency) + **1 real personal override** (rejecting AI's still-photo hero & tech-stack storefront copy in favor of real local coffee-pouring MP4 clips & clean brand UX) documented with evidence. |
+| `README.md` (<5 min setup, results, scaling, next week) | Process (Mandatory) | `README.md` | Content & command walkthrough audit | **COMPLETE** | All 19 sections, <5 min setup, live Gemini Step 5 table (`13/15` vs `15/15`, `-80.24%` tokens, `-74.71%` cost), 1-lakh scaling + SQLite indexing answer, live screenshots, Dubai & safe-release bonuses complete. |
 | Keep API keys out of repo + `.env.example` | Process (Mandatory) | `.env.example`, `client/.env.example`, `server/.env.example`, `ai-service/.env.example`, `.gitignore` | Automated secret regex scan | **COMPLETE** | `SECRET_SCAN_MATCHES: 0`; `.env` gitignored everywhere. |
 | 5-minute Loom / screen recording walkthrough (demo, Part B table, 1 caught AI mistake) | Submission (Mandatory) | N/A (external video link) | User action required | **INCOMPLETE** | Requires user to record 5-min video after running live Gemini benchmark. |
 | Public or shared GitHub repo push | Submission (Mandatory) | Git remote `origin` (`https://github.com/ayushiskl/Daily-Brew.git`) | User action required | **INCOMPLETE** | Local workspace ready; user requested no AI commits/pushes (`403` earlier due to Windows Git credential account `amnskl` vs `ayushiskl`). |
@@ -43,7 +43,7 @@
 | Preserve original starter `baseline.py` (whole KB every time, real provider usage) | Part B (Mandatory) | `ai-service/baseline.py` | `test_baseline_sends_entire_kb_on_every_query` | **COMPLETE** | Exact PDF starter structure preserved; verified `kb-001` through `kb-018` sent in every baseline prompt. |
 | 15 evaluation questions (`eval/questions.txt`: 1–2 medical, 1 off-topic, 1 angry, 2 Hinglish, 1 unanswerable) + `eval/expected.md` | Part B (Mandatory) | `ai-service/eval/questions.txt`, `ai-service/eval/expected.md` | Line count & category audit | **COMPLETE** | Exact 15 questions (Q9–Q10 medical, Q11 off-topic, Q12 angry+order, Q13–Q14 Hinglish, Q15 Goa café unknown + 8 core KB) and 15 single-line criteria. |
 | Cost optimization (retrieval + model routing + skip LLM on order status) separate from baseline | Part B (Mandatory) | `ai-service/optimized.py`, `ai-service/app/retriever.py`, `ai-service/app/rules.py` | `pytest` (`24/24` passed) + live Express → FastAPI Chrome chat test | **COMPLETE** | Hinglish BM25 top 2–3 retrieval, 7-category rules engine, small/large model routing, and `0`-token deterministic order-status handover verified. |
-| Run both baseline & optimized against live LLM provider on all 15 questions + measured table + human grades | Part B (Mandatory) | `ai-service/benchmark.py`, `ai-service/results/comparison.json`, `ai-service/results/human_scorecard.md` | Executed `python benchmark.py` | **INCOMPLETE** | Harness, cost formula, and scorecard are built and verified (`3` deterministic skips measured), **but** `GEMINI_API_KEY` is not yet configured in `ai-service/.env`, so 15 baseline + 12 optimized LLM calls have `provider_unavailable` and manual `Good answers (out of 15)` review is pending. |
+| Run both baseline & optimized against live LLM provider on all 15 questions + measured table + human grades | Part B (Mandatory) | `ai-service/benchmark.py`, `ai-service/results/comparison.json`, `ai-service/results/human_scores.json`, `ai-service/results/human_scorecard.md`, `README.md` | Live Gemini run (`15/15` + `15/15`) + manual review | **COMPLETE** | Live Gemini run complete (`1,618.4` → `319.8` avg input tokens, `-80.24%`; `₹15.54` → `₹3.93` per 1,000 Qs, `-74.71%`; `1.572s` → `0.602s`; `13/15` baseline vs `15/15` optimized verified against `expected.md`). |
 | Bonus: Dubai multi-country setup without copy-pasting | Part B (Bonus) | `README.md` (Section 3), `docs/architecture.md` (Section 5) | Documentation audit | **COMPLETE** | `GLOBAL` vs region-layered (`IN`, `AE-DXB`) KB filtering + regional config (`AED`, UAE SLAs, EN/AR) documented. |
 
 ---
@@ -62,14 +62,9 @@
 
 ## 2. Exact Remaining Action Items Before Final Submission
 
-Only **3 user-owned items** remain before submitting the take-home assignment:
+Every code, data, AI benchmark, UI, documentation, and process deliverable inside the repository is now **COMPLETE** and verified. Only **2 external submission steps** remain for you to execute:
 
-1. **Run Live Gemini Benchmark & Complete Human Grading (Part B Step 5)**:
-   - Copy `ai-service/.env.example` → `ai-service/.env` and set your real `GEMINI_API_KEY`.
-   - Run `cd ai-service; .\.venv\Scripts\python.exe benchmark.py` to populate authentic Gemini token counts, latency, and INR cost per 1,000 questions into `results/baseline.json`, `results/optimized.json`, `results/comparison.json`, and `results/human_scorecard.md`.
-   - Grade the 15 baseline + 15 optimized answers manually in `human_scorecard.md` and copy the resulting final table into `README.md` Section 14.
-2. **Finalize Your Personal Decision in `AI_NOTES.md` Section 2**:
-   - Confirm Candidate A (manual Git workflow), Candidate B (all-3-parts `client`/`server` scope), or another personal decision and add your 2–3 sentence rationale.
-3. **Commit, Push to GitHub & Record 5-Minute Loom Walkthrough**:
-   - Commit the verified workspace cleanly and push to `https://github.com/ayushiskl/Daily-Brew.git` (after authenticating Git as `ayushiskl` or adding `amnskl` as collaborator).
-   - Record a ≤5-minute Loom demonstrating Storefront (Part A), Brew Buddy + Results Table (Part B), Support Orders & Tickets (Part C), and 1 caught AI mistake from `AI_NOTES.md`.
+1. **Commit & Push to GitHub**:
+   - Review `git status`, commit the verified workspace cleanly, and push to `https://github.com/ayushiskl/Daily-Brew.git` (after authenticating Git as `ayushiskl` or granting push access to `amnskl`). Ensure `ai-service/.env` stays gitignored.
+2. **Record the ≤5-Minute Loom Walkthrough**:
+   - Demo the cinematic Storefront + JSON-driven Product Page + date-gated Offer Banner (Part A), Brew Buddy + live measured Baseline vs. Mine table (`13/15` vs `15/15`, `-80.24%` tokens, `-74.71%` cost) (Part B), Customer vs. Admin login + Support Orders & Tickets (Part C), and walk through 1 caught AI mistake from `AI_NOTES.md`.

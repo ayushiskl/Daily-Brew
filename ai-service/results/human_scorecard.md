@@ -8,8 +8,8 @@
 
 | Version | Avg Input Tokens | Avg Output Tokens | Total Input Tokens | Total Output Tokens | Est. Cost / 1,000 Qs (₹) | Avg Latency (s) | LLM Calls | Good Answers (out of 15) |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
-| Baseline | 1618.4 | 47.27 | 24276 | 709 | 15.54 | 1.572 | 15 | PENDING HUMAN REVIEW |
-| Optimized | 319.8 | 34.4 | 4797 | 516 | 3.93 | 0.602 | 12 | PENDING HUMAN REVIEW |
+| Baseline | 1618.4 | 47.27 | 24276 | 709 | 15.54 | 1.572 | 15 | **13 / 15** |
+| Optimized | 319.8 | 34.4 | 4797 | 516 | 3.93 | 0.602 | 12 | **15 / 15** |
 
 ## 2. Cost Formula & Configurable Model Pricing
 

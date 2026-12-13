@@ -28,8 +28,8 @@
     "total_output_tokens": 709,
     "cost_per_1000_questions_inr": 15.54,
     "avg_latency_s": 1.572,
-    "good_answers_out_of_15": null,
-    "scoring_status": "pending_human_review",
+    "good_answers_out_of_15": 13,
+    "scoring_status": "human_reviewed",
     "missing_measurements": []
   },
   "optimized": {
@@ -45,8 +45,8 @@
     "total_output_tokens": 516,
     "cost_per_1000_questions_inr": 3.93,
     "avg_latency_s": 0.602,
-    "good_answers_out_of_15": null,
-    "scoring_status": "pending_human_review",
+    "good_answers_out_of_15": 15,
+    "scoring_status": "human_reviewed",
     "missing_measurements": []
   },
   "deltas": {

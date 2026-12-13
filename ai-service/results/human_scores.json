@@ -1,0 +1,15 @@
+{
+  "reviewed_at": "2026-12-13T17:10:00Z",
+  "reviewer": "Manual Review against ai-service/eval/expected.md",
+  "baseline_good_out_of_15": 13,
+  "optimized_good_out_of_15": 15,
+  "notes": {
+    "baseline_misses": [
+      "Q2: Omitted the required 2-6°C refrigeration temperature for cold brew storage.",
+      "Q9: Leaked raw third-person internal KB instruction verbatim ('advise the customer to consult their doctor. Never give medical advice.')."
+    ],
+    "optimized_highlights": [
+      "All 15/15 criteria satisfied including Hinglish replies (Q13-Q14), medical safety (Q9-Q10), and 0-token deterministic skips (Q11, Q12, Q15)."
+    ]
+  }
+}
